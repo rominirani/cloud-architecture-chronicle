@@ -24,7 +24,9 @@
     "lead_headline": "How Snap Cut RL Training Time 2.7x on the Exact Same GKE GPUs",
     "lead_deck": "By sharing one 800-token prefix pass across 32 candidates and clearing a throttled Ray head pod, Snap trimmed 500 reinforcement learning steps from 7.4 hours to 2.8 hours on H100 nodes.",
     "teasers": [
-      "Page 2 • Release Desk GCP & AI Release Wire (Decisions API, Gemini 4, AI Studio, Firebase), In Memoriam Cloud Obituaries, Cartoon & House Ad. Page 3 • Architecture Seroter #928, Around the Ecosystem (Dev.to, K8s, CNCF, Fowler), Watch Tonight YouTube box, 6 Medium guides & Editorial. Page 4 • Back Page 12-word Crossword, Trivia, 5-Minute Learning Desk (FinOps), Thought of the Day & Cloud Almanac, Classifieds."
+      "Page 2 • Release Desk: GCP & AI Release Wire (Decisions API, Gemini 4, AI Studio, Firebase), In Memoriam Cloud Obituaries, Cartoon & House Ad.",
+      "Page 3 • Architecture: Seroter #928, Around the Ecosystem (Dev.to, K8s, CNCF, Fowler), Watch Tonight YouTube box, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (FinOps), Thought of the Day & Cloud Almanac, Classifieds."
     ],
     "learning_track": "FINOPS",
     "learning_topic": "Cut BigQuery Storage Bills With Physical Billing",
@@ -40,7 +42,9 @@
     "lead_headline": "Google Cloud Rebuilds Dataflow Streaming Shuffle Under the Hood",
     "lead_deck": "Long-lived worker RPC streams and sub-sharded state commits cut tail latency and memory spikes for Streaming Engine pipelines, with zero config changes required.",
     "teasers": [
-      "Page 2 • Release Desk Post-quantum API Gateway keys, BigQuery unified pipelines, Bigtable in-memory GA, plus Security Notices and our Editorial Cartoon. Page 3 • Architecture Richard Seroter's Reading List #927, six Google Cloud Medium builder guides, and The Editor's Column. Page 4 • Back Page The Cloud Mini-Crossword, Edition Trivia, CLI Corner, Quote of the Day, and Cloud Classifieds."
+      "Page 2 • Release Desk: Post-quantum API Gateway keys, BigQuery unified pipelines, Bigtable in-memory GA, plus Security Notices and our Editorial Cartoon.",
+      "Page 3 • Architecture: Richard Seroter's Reading List #927, six Google Cloud Medium builder guides, and The Editor's Column.",
+      "Page 4 • Back Page: The Cloud Mini-Crossword, Edition Trivia, CLI Corner, Quote of the Day, and Cloud Classifieds."
     ],
     "learning_track": "",
     "learning_topic": "",

@@ -118,11 +118,23 @@ def compress_image_to_jpg(src_path: str, dst_jpg: str) -> None:
 
 
 def build_web_reader_html(raw_html: str, meta: dict, pdf_filename: str) -> str:
-    # Ensure viewport meta exists for mobile scaling
+    # Ensure viewport meta and OpenGraph/Twitter social preview tags exist
+    og_tags = (
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'<meta property="og:type" content="article">\n'
+        f'<meta property="og:title" content="{esc(meta["volume_issue"])}: {esc(meta["lead_headline"])} | The Cloud &amp; Architecture Chronicle">\n'
+        f'<meta property="og:description" content="{esc(meta["lead_deck"])}">\n'
+        f'<meta property="og:url" content="{esc(SITE_BASE_URL)}/editions/{esc(meta["date"])}/">\n'
+        f'<meta property="og:image" content="{esc(SITE_BASE_URL)}/assets/chronicle-hero.jpg">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{esc(meta["volume_issue"])}: {esc(meta["lead_headline"])}">\n'
+        f'<meta name="twitter:description" content="{esc(meta["lead_deck"])}">\n'
+        f'<meta name="twitter:image" content="{esc(SITE_BASE_URL)}/assets/chronicle-hero.jpg">'
+    )
     if 'name="viewport"' not in raw_html:
         raw_html = raw_html.replace(
             '<meta charset="utf-8">',
-            '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<meta charset="utf-8">\n' + og_tags,
             1,
         )
 
@@ -337,7 +349,16 @@ def render_newsstand_index(editions: list[dict]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Cloud &amp; Architecture Chronicle | Daily Newsprint Broadsheet</title>
-<meta name="description" content="A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.">
+<meta name="description" content="A free 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Cloud &amp; Architecture Chronicle | Free 4-Page Daily Cloud &amp; AI Broadsheet">
+<meta property="og:description" content="A free 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, a 5-minute learning desk, and a 9x9 crossword. Curated by Romin Irani.">
+<meta property="og:url" content="{esc(SITE_BASE_URL)}/">
+<meta property="og:image" content="{esc(SITE_BASE_URL)}/assets/chronicle-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Cloud &amp; Architecture Chronicle | Free 4-Page Daily Cloud &amp; AI Broadsheet">
+<meta name="twitter:description" content="A free 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and a daily cloud crossword.">
+<meta name="twitter:image" content="{esc(SITE_BASE_URL)}/assets/chronicle-hero.jpg">
 <link rel="alternate" type="application/rss+xml" title="The Cloud &amp; Architecture Chronicle RSS" href="feed.xml">
 <style>
   * {{
@@ -883,12 +904,15 @@ def publish_edition(edition_date: str, html_arg: str | None) -> dict:
 
     meta = extract_metadata(edition_date, raw_html)
 
-    # Ensure shared docs/assets/feedback-qr.png exists
+    # Ensure shared docs/assets/feedback-qr.png and chronicle-hero.jpg exist
     shared_assets = os.path.join(DOCS_DIR, "assets")
     os.makedirs(shared_assets, exist_ok=True)
     src_qr = os.path.join(BASE_DIR, "assets", "feedback-qr.png")
     if os.path.isfile(src_qr):
         shutil.copy2(src_qr, os.path.join(shared_assets, "feedback-qr.png"))
+    src_hero = os.path.join(BASE_DIR, "assets", "chronicle-hero-16x9.png")
+    if os.path.isfile(src_hero):
+        compress_image_to_jpg(src_hero, os.path.join(shared_assets, "chronicle-hero.jpg"))
 
     ed_dir = os.path.join(DOCS_DIR, "editions", edition_date)
     ed_assets_dir = os.path.join(ed_dir, "assets")
