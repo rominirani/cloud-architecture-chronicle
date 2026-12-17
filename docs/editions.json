@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-12-17",
+    "volume_issue": "Vol. I, No. 3",
+    "dateline": "Thursday, December 17, 2026",
+    "lead_headline": "Dataflow Shifts Streaming From Reactive Lag to Scheduled Autoscaling",
+    "lead_deck": "Now GA at no extra feature cost, cron-driven capacity schedules and three backlog latency tiers let teams pre-scale ahead of traffic spikes or trade seconds for lower worker spend.",
+    "teasers": [
+      "Page 2 • Release Desk: GCP & AI Release Wire (Gemini Titanium, Harbor, GKE Agent Identity, ADK Java 2.0), Cloud Obituaries, Cartoon & House Ad.",
+      "Page 3 • Architecture: Seroter #929, Around the Ecosystem (K8s v1.38, CNCF, Dev.to, Go), Watch Tonight YouTube box, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (Security), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SECURITY",
+    "learning_topic": "Stop Token Replay With Agent Identity for GKE (GA)",
+    "front_thumb": "editions/2026-12-17/assets/frontpage-2026-12-17.jpg",
+    "html_path": "editions/2026-12-17/",
+    "pdf_path": "editions/2026-12-17/cloud-architecture-chronicle-2026-12-17.pdf",
+    "pdf_size_kb": 1533
+  },
+  {
+    "date": "2026-12-16",
+    "volume_issue": "Vol. I, No. 2",
+    "dateline": "Wednesday, December 16, 2026",
+    "lead_headline": "How Snap Cut RL Training Time 2.7x on the Exact Same GKE GPUs",
+    "lead_deck": "By sharing one 800-token prefix pass across 32 candidates and clearing a throttled Ray head pod, Snap trimmed 500 reinforcement learning steps from 7.4 hours to 2.8 hours on H100 nodes.",
+    "teasers": [
+      "Page 2 • Release Desk GCP & AI Release Wire (Decisions API, Gemini 4, AI Studio, Firebase), In Memoriam Cloud Obituaries, Cartoon & House Ad. Page 3 • Architecture Seroter #928, Around the Ecosystem (Dev.to, K8s, CNCF, Fowler), Watch Tonight YouTube box, 6 Medium guides & Editorial. Page 4 • Back Page 12-word Crossword, Trivia, 5-Minute Learning Desk (FinOps), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "FINOPS",
+    "learning_topic": "Cut BigQuery Storage Bills With Physical Billing",
+    "front_thumb": "editions/2026-12-16/assets/frontpage-2026-12-16.jpg",
+    "html_path": "editions/2026-12-16/",
+    "pdf_path": "editions/2026-12-16/cloud-architecture-chronicle-2026-12-16.pdf",
+    "pdf_size_kb": 1433
+  },
+  {
+    "date": "2026-12-15",
+    "volume_issue": "Vol. I, No. 1",
+    "dateline": "Tuesday, December 15, 2026",
+    "lead_headline": "Google Cloud Rebuilds Dataflow Streaming Shuffle Under the Hood",
+    "lead_deck": "Long-lived worker RPC streams and sub-sharded state commits cut tail latency and memory spikes for Streaming Engine pipelines, with zero config changes required.",
+    "teasers": [
+      "Page 2 • Release Desk Post-quantum API Gateway keys, BigQuery unified pipelines, Bigtable in-memory GA, plus Security Notices and our Editorial Cartoon. Page 3 • Architecture Richard Seroter's Reading List #927, six Google Cloud Medium builder guides, and The Editor's Column. Page 4 • Back Page The Cloud Mini-Crossword, Edition Trivia, CLI Corner, Quote of the Day, and Cloud Classifieds."
+    ],
+    "learning_track": "",
+    "learning_topic": "",
+    "front_thumb": "editions/2026-12-15/assets/frontpage-illustration.jpg",
+    "html_path": "editions/2026-12-15/",
+    "pdf_path": "editions/2026-12-15/cloud-architecture-chronicle-2026-12-15.pdf",
+    "pdf_size_kb": 1213
+  }
+]

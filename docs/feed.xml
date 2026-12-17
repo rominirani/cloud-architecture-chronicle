@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>The Cloud &amp; Architecture Chronicle</title>
+    <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
+    <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 17 Dec 2026 10:33:55 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 3: Dataflow Shifts Streaming From Reactive Lag to Scheduled Autoscaling (2026-12-17)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-17/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-17/</guid>
+      <pubDate>Thu, 17 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Now GA at no extra feature cost, cron-driven capacity schedules and three backlog latency tiers let teams pre-scale ahead of traffic spikes or trade seconds for lower worker spend. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-17/cloud-architecture-chronicle-2026-12-17.pdf.</description>
+    </item>
+    <item>
+      <title>Vol. I, No. 2: How Snap Cut RL Training Time 2.7x on the Exact Same GKE GPUs (2026-12-16)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-16/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:30:00 +0000</pubDate>
+      <description>By sharing one 800-token prefix pass across 32 candidates and clearing a throttled Ray head pod, Snap trimmed 500 reinforcement learning steps from 7.4 hours to 2.8 hours on H100 nodes. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-16/cloud-architecture-chronicle-2026-12-16.pdf.</description>
+    </item>
+    <item>
+      <title>Vol. I, No. 1: Google Cloud Rebuilds Dataflow Streaming Shuffle Under the Hood (2026-12-15)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-15/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-15/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Long-lived worker RPC streams and sub-sharded state commits cut tail latency and memory spikes for Streaming Engine pipelines, with zero config changes required. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-15/cloud-architecture-chronicle-2026-12-15.pdf.</description>
+    </item>
+  </channel>
+</rss>

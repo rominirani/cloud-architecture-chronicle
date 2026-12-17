@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cloud &amp; Architecture Chronicle - December 15, 2026</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FAF6EC;
+    color: #181715;
+    font-family: 'Charter', 'Georgia', 'Iowan Old Style', serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .src-link {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 6.8pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #1F4B6E;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .headline-link {
+    color: #181715;
+    text-decoration: none;
+    border-bottom: 1px dotted #8C8272;
+  }
+
+  .lead-art-wrap img,
+  .cartoon-panel img {
+    mix-blend-mode: multiply;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.34in 0.42in 0.34in 0.42in;
+    background: #FAF6EC;
+    page-break-after: always;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Masthead (Page 1) */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1.55in 1fr 1.55in;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 3px double #181715;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+
+  .ear-box {
+    border: 1px solid #181715;
+    background: #F1EBE0;
+    padding: 5px 7px;
+    font-size: 6.9pt;
+    line-height: 1.28;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .ear-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 6.5pt;
+    border-bottom: 1px solid #B5AC9C;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    color: #8B261D;
+  }
+
+  .masthead-center {
+    text-align: center;
+  }
+
+  .paper-title {
+    font-family: 'Baskerville', 'Georgia', 'Times New Roman', serif;
+    font-size: 24.5pt;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.03;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .paper-sub {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 8.3pt;
+    color: #46413B;
+    margin-top: 3px;
+  }
+
+  .dateline-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #181715;
+    border-bottom: 2px solid #181715;
+    padding: 3px 2px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.1pt;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+  }
+
+  /* Running Folio (Pages 2-4) */
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2.5px double #181715;
+    padding-bottom: 4px;
+    margin-bottom: 9px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .folio-section {
+    color: #8B261D;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    margin-top: auto;
+    border-top: 1.5px solid #181715;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 6.7pt;
+    color: #534D45;
+    letter-spacing: 0.03em;
+  }
+
+  /* Typography */
+  .kicker {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 6.9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #8B261D;
+    margin-bottom: 2px;
+  }
+
+  .byline {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.1pt;
+    color: #534D45;
+    margin: 2px 0 5px 0;
+  }
+
+  p {
+    margin: 0 0 6px 0;
+    font-size: 8.85pt;
+    line-height: 1.37;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 28pt;
+    line-height: 0.82;
+    padding-right: 5px;
+    padding-top: 2px;
+    font-weight: 700;
+    color: #181715;
+  }
+
+  .sec-banner {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 12.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-top: 2px solid #181715;
+    border-bottom: 1px solid #181715;
+    padding: 3px 0;
+    margin-bottom: 7px;
+  }
+
+  /* Page 1 Grid */
+  .p1-grid {
+    display: grid;
+    grid-template-columns: 1.82in 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .p1-rail {
+    border-right: 1px solid #B5AC9C;
+    padding-right: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rail-box {
+    border-top: 2px solid #181715;
+    border-bottom: 1px solid #181715;
+    background: #F1EBE0;
+    padding: 7px 8px;
+  }
+
+  .rail-box h3 {
+    margin: 0 0 5px 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid #B5AC9C;
+    padding-bottom: 3px;
+  }
+
+  .index-item {
+    margin-bottom: 6px;
+    font-size: 8pt;
+    line-height: 1.3;
+  }
+
+  .index-pg {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    color: #8B261D;
+    font-size: 7.2pt;
+    text-transform: uppercase;
+  }
+
+  .stat-row {
+    border-bottom: 1px dotted #B5AC9C;
+    padding: 4px 0;
+  }
+
+  .stat-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .stat-num {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: #181715;
+    line-height: 1.05;
+  }
+
+  .stat-desc {
+    font-size: 7.6pt;
+    line-height: 1.25;
+    color: #3B3732;
+  }
+
+  .p1-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .lead-headline {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 20.5pt;
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0 0 4px 0;
+  }
+
+  .lead-deck {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 9.7pt;
+    line-height: 1.3;
+    color: #3D3832;
+    margin-bottom: 5px;
+  }
+
+  .lead-art-wrap {
+    border: 1px solid #181715;
+    background: #F1EBE0;
+    padding: 4px;
+    margin: 4px 0 7px 0;
+  }
+
+  .lead-art-wrap img {
+    width: 100%;
+    height: 1.82in;
+    object-fit: cover;
+    display: block;
+  }
+
+  .caption {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 7.4pt;
+    line-height: 1.25;
+    color: #453F38;
+    margin-top: 4px;
+  }
+
+  .cols-2 {
+    column-count: 2;
+    column-gap: 14px;
+    column-rule: 1px solid #C9C0B1;
+  }
+
+  .p1-lower {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 2px solid #181715;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .p1-lower-col {
+    border-right: 1px solid #B5AC9C;
+    padding-right: 12px;
+  }
+
+  .p1-lower-col:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .sub-headline {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 12pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 3px 0;
+  }
+
+  /* Page 2 */
+  .p2-top {
+    display: grid;
+    grid-template-columns: 1.72fr 1fr;
+    gap: 14px;
+    margin-bottom: 10px;
+    align-items: start;
+  }
+
+  .rn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .rn-item {
+    border-bottom: 1px dotted #C2B9A9;
+    padding-bottom: 5px;
+  }
+
+  .rn-item h4 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 9.6pt;
+    font-weight: 700;
+    line-height: 1.16;
+    margin: 0 0 3px 0;
+  }
+
+  .rn-item p {
+    font-size: 8.2pt;
+    line-height: 1.32;
+    margin: 0;
+  }
+
+  .public-notice {
+    border: 2px solid #181715;
+    outline: 1px solid #181715;
+    outline-offset: -5px;
+    background: #F1EBE0;
+    padding: 10px 11px;
+  }
+
+  .notice-head {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8B261D;
+    border-bottom: 1.5px solid #181715;
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+  }
+
+  .notice-entry {
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted #B5AC9C;
+    font-size: 8.1pt;
+    line-height: 1.32;
+  }
+
+  .notice-entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .p2-bottom {
+    border-top: 2px solid #181715;
+    padding-top: 9px;
+    display: grid;
+    grid-template-columns: 1.06fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .cartoon-panel {
+    border: 1px solid #181715;
+    background: #F1EBE0;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cartoon-panel img {
+    width: 100%;
+    height: 2.55in;
+    object-fit: contain;
+    background: #FAF6EC;
+    border: 1px solid #181715;
+    display: block;
+  }
+
+  .cartoon-caption {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 8.6pt;
+    line-height: 1.3;
+    text-align: center;
+    margin-top: 6px;
+    color: #181715;
+  }
+
+  .brief-card {
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px dotted #B5AC9C;
+  }
+
+  .brief-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* Page 3 */
+  .p3-main {
+    display: grid;
+    grid-template-columns: 1.48fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .p3-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .seroter-intro {
+    font-style: italic;
+    font-size: 8.2pt;
+    line-height: 1.32;
+    background: #F1EBE0;
+    border-left: 2.5px solid #8B261D;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+  }
+
+  .seroter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+  }
+
+  .seroter-item {
+    border-bottom: 1px dotted #C2B9A9;
+    padding-bottom: 6px;
+  }
+
+  .seroter-item h4 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 9.4pt;
+    font-weight: 700;
+    line-height: 1.16;
+    margin: 0 0 3px 0;
+  }
+
+  .seroter-item p {
+    font-size: 8.25pt;
+    line-height: 1.34;
+    margin: 0;
+  }
+
+  .also-box {
+    margin-top: auto;
+    padding: 6px 8px;
+    background: #F1EBE0;
+    border: 1px solid #C2B9A9;
+    font-size: 7.9pt;
+    line-height: 1.36;
+  }
+
+  .medium-col {
+    background: #F1EBE0;
+    border: 1px solid #181715;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .med-item {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px dotted #B5AC9C;
+  }
+
+  .med-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .med-item h4 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 9.1pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 2px 0;
+  }
+
+  .med-item p {
+    font-size: 7.95pt;
+    line-height: 1.29;
+    margin: 0;
+  }
+
+  .editorial-box {
+    margin-top: 9px;
+    border-top: 2.5px double #181715;
+    border-bottom: 1.5px solid #181715;
+    padding: 6px 8px;
+    background: #F4EFE3;
+  }
+
+  .editorial-box h3 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+
+  /* Page 4 */
+  .p4-top {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 14px;
+    margin-bottom: 9px;
+    align-items: start;
+  }
+
+  .cw-wrap {
+    display: grid;
+    grid-template-columns: 2.34in 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .cw-grid {
+    border-collapse: collapse;
+    border: 2px solid #181715;
+    width: 2.34in;
+    height: 2.34in;
+  }
+
+  .cw-grid td {
+    width: 0.26in;
+    height: 0.26in;
+    border: 1px solid #181715;
+    position: relative;
+    padding: 0;
+  }
+
+  .cw-black {
+    background: #181715;
+  }
+
+  .cw-cell {
+    background: #FFFDF8;
+  }
+
+  .cw-num {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 5.8pt;
+    font-weight: 700;
+    line-height: 1;
+    color: #181715;
+  }
+
+  .cw-clues h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 3px 0;
+    color: #8B261D;
+  }
+
+  .cw-clues ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 6px 0;
+  }
+
+  .cw-clues li {
+    font-size: 7.45pt;
+    line-height: 1.24;
+    margin-bottom: 2.2px;
+  }
+
+  .trivia-box {
+    background: #F1EBE0;
+    border: 1px solid #181715;
+    padding: 9px 11px;
+  }
+
+  .trivia-q {
+    font-size: 8.3pt;
+    line-height: 1.32;
+    margin-bottom: 7px;
+  }
+
+  .trivia-q strong {
+    color: #181715;
+  }
+
+  .p4-mid {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .cli-box {
+    border: 1.5px solid #181715;
+    background: #F1EBE0;
+    padding: 8px 10px;
+  }
+
+  .cli-code {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+    font-size: 7.05pt;
+    line-height: 1.35;
+    background: #1E1D1B;
+    color: #FAF6EC;
+    padding: 7px 9px;
+    margin-top: 5px;
+    border-radius: 2px;
+    white-space: pre-wrap;
+  }
+
+  .quote-box {
+    border: 1.5px solid #181715;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .quote-text {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-style: italic;
+    font-size: 12pt;
+    line-height: 1.28;
+    margin: 5px 0;
+  }
+
+  .p4-bottom {
+    display: grid;
+    grid-template-columns: 2.6fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    margin-bottom: 8px;
+  }
+
+  .classifieds {
+    border-top: 2px solid #181715;
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .classifieds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    flex: 1;
+  }
+
+  .ad-card {
+    border: 1px dashed #181715;
+    background: #F6F1E5;
+    padding: 8px 9px;
+    font-size: 8.1pt;
+    line-height: 1.32;
+  }
+
+  .ad-title {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #B5AC9C;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+
+  .answer-key {
+    border: 1.5px solid #181715;
+    background: #F1EBE0;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .upside-down {
+    transform: rotate(180deg);
+    font-size: 7.2pt;
+    line-height: 1.32;
+    width: 100%;
+  }
+
+  .upside-down h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 3px 0;
+    border-bottom: 1px solid #B5AC9C;
+    padding-bottom: 2px;
+  }
+
+  /* Web Reader Chrome (screen only; print stays exact 4-page US Letter PDF) */
+  .web-toolbar {
+    display: none;
+  }
+
+  @media screen {
+    html, body {
+      background: #E4DEC9;
+    }
+
+    body {
+      padding-bottom: 36px;
+    }
+
+    .web-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #181715;
+      color: #FAF6EC;
+      padding: 9px 18px;
+      border-bottom: 3px solid #8B261D;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .web-toolbar-left,
+    .web-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .web-toolbar-meta {
+      font-family: 'Baskerville', 'Georgia', serif;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: #FAF6EC;
+    }
+
+    .web-btn {
+      display: inline-block;
+      padding: 5px 11px;
+      border: 1px solid #C9C0B1;
+      border-radius: 2px;
+      color: #FAF6EC;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .web-btn:hover {
+      background: #2F2C27;
+      text-decoration: none;
+    }
+
+    .web-btn-primary {
+      background: #8B261D;
+      border-color: #8B261D;
+      color: #FAF6EC;
+    }
+
+    .web-btn-primary:hover {
+      background: #A53025;
+    }
+
+    .pages-stage {
+      width: 100%;
+      overflow-x: auto;
+      padding: 20px 12px 10px 12px;
+    }
+
+    .page {
+      margin: 0 auto 24px auto;
+      box-shadow: 0 6px 24px rgba(24, 23, 21, 0.22);
+      border: 1px solid #C5BCA9;
+    }
+  }
+
+  @media print {
+    .web-toolbar {
+      display: none !important;
+    }
+
+    .pages-stage {
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+    }
+
+    .page {
+      margin: 0;
+      box-shadow: none;
+      border: none;
+    }
+  }
+
+</style>
+</head>
+<body>
+<nav class="web-toolbar" aria-label="Edition controls">
+  <div class="web-toolbar-left">
+    <a class="web-btn" href="../../">&#8592; All Editions</a>
+    <span class="web-toolbar-meta">The Cloud &amp; Architecture Chronicle &bull; Vol. I, No. 1 &bull; Tuesday, December 15, 2026</span>
+  </div>
+  <div class="web-toolbar-right">
+    <a class="web-btn web-btn-primary" href="cloud-architecture-chronicle-2026-12-15.pdf" download>Download 4-Page PDF</a>
+    <a class="web-btn" href="https://forms.gle/AYmdmG2pJhnoFja46" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+  </div>
+</nav>
+<div class="pages-stage">
+
+
+<!-- ==================== PAGE 1: FRONT PAGE ==================== -->
+<section class="page">
+  <header class="masthead">
+    <div class="ear-box">
+      <div class="ear-title">Cloud Forecast</div>
+      <strong>99.99% Uptime.</strong> Mostly GA across Data &amp; AI, scattered Previews, and fresh Post-Quantum TLS moving east across API gateways.
+    </div>
+    <div class="masthead-center">
+      <h1 class="paper-title">The Cloud &amp; Architecture Chronicle</h1>
+      <div class="paper-sub">Google Cloud News, Release Notes, Architecture Musings &amp; Community Builder Stories</div>
+    </div>
+    <div class="ear-box">
+      <div class="ear-title">Edition Details</div>
+      <strong>Vol. I, No. 1</strong><br>
+      Tuesday, Dec 15, 2026<br>
+      Digital Broadsheet<br>
+      Curated by Romin Irani
+    </div>
+  </header>
+
+  <div class="dateline-bar">
+    <span>Bengaluru &bull; Sunnyvale &bull; Global Cloud Regions</span>
+    <span>4 Sources &bull; 100% Attributable &amp; Clickable</span>
+    <span>Price: Free To Share</span>
+  </div>
+
+  <div class="p1-grid">
+    <aside class="p1-rail">
+      <div class="rail-box">
+        <h3>Inside This Edition</h3>
+        <div class="index-item">
+          <div class="index-pg">Page 2 &bull; Release Desk</div>
+          Post-quantum API Gateway keys, BigQuery unified pipelines, Bigtable in-memory GA, plus Security Notices and our Editorial Cartoon.
+        </div>
+        <div class="index-item">
+          <div class="index-pg">Page 3 &bull; Architecture</div>
+          Richard Seroter's Reading List #927, six Google Cloud Medium builder guides, and The Editor's Column.
+        </div>
+        <div class="index-item">
+          <div class="index-pg">Page 4 &bull; Back Page</div>
+          The Cloud Mini-Crossword, Edition Trivia, CLI Corner, Quote of the Day, and Cloud Classifieds.
+        </div>
+      </div>
+
+      <div class="rail-box">
+        <h3>By The Numbers</h3>
+        <div class="stat-row">
+          <div class="stat-num">~75%</div>
+          <div class="stat-desc">Autonomous coding runs that passed self-written tests yet failed a hidden answer key (1,300+ runs, p. 2).</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">750 PB</div>
+          <div class="stat-desc">Data lake footprint migrated to the cloud by Uber alongside 1.5 million compute cores (p. 3).</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">83%</div>
+          <div class="stat-desc">Cloud and SaaS intrusions underpinned by identity compromise, per Mandiant data (p. 3).</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">6%</div>
+          <div class="stat-desc">Project margin protected in three weeks by Pyl.Tech using a Gemini governance skill (p. 2).</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="p1-main">
+      <div class="kicker">Lead Report &bull; Google Cloud Blog &bull; Dec 14, 2026</div>
+      <h2 class="lead-headline">
+        <a class="headline-link" href="https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/" target="_blank" rel="noopener noreferrer">Google Cloud Rebuilds Dataflow Streaming Shuffle Under the Hood</a>
+      </h2>
+      <div class="lead-deck">
+        Long-lived worker RPC streams and sub-sharded state commits cut tail latency and memory spikes for Streaming Engine pipelines, with zero config changes required.
+      </div>
+      <div class="byline">
+        From the Data Analytics Desk &bull; <a class="src-link" href="https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/" target="_blank" rel="noopener noreferrer">cloud.google.com &#8599;</a>
+      </div>
+
+      <div class="lead-art-wrap">
+        <img src="assets/frontpage-illustration.jpg" alt="Etching illustration of parallel elevated data aqueducts between cloud server towers">
+        <div class="caption">An artist's etching of parallel shuffle streams moving keyed message bundles cleanly between backend workers without head-of-line bottlenecks.</div>
+      </div>
+
+      <div class="cols-2">
+        <p class="drop-cap">
+          Every time an Apache Beam streaming pipeline runs a GroupByKey, stateful transform, or Pub/Sub ingestion step, keyed events must cross the Dataflow streaming shuffle to land on the right worker exactly once. Over the past year, Google Cloud engineers rebuilt the two tightest bottlenecks inside Streaming Engine: how workers exchange message bundles over RPCs and how they write state commits to storage.
+        </p>
+        <p>
+          Previously, backend workers opened a separate RPC for every bundle of messages, creating heavy bookkeeping and retry storms at scale. Now, connected workers keep one long-lived stream open. On the storage side, sub-sharded state commits isolate hot keys and slow writes to a single sub-shard so one busy key no longer blocks neighbors in the same range. Both upgrades are active by default today, helping teams trim tail latency and use fewer Streaming Engine Compute Units.
+        </p>
+      </div>
+
+      <div class="p1-lower">
+        <article class="p1-lower-col">
+          <div class="kicker">Networking &bull; Dec 14, 2026</div>
+          <h3 class="sub-headline">
+            <a class="headline-link" href="https://cloud.google.com/blog/products/networking/gke-granular-nat/" target="_blank" rel="noopener noreferrer">GKE Granular NAT Pins Egress IPs Per Namespace</a>
+          </h3>
+          <div class="byline">
+            Google Cloud Blog &bull; <a class="src-link" href="https://cloud.google.com/blog/products/networking/gke-granular-nat/" target="_blank" rel="noopener noreferrer">cloud.google.com &#8599;</a>
+          </div>
+          <p>
+            External partner APIs and payment processors often require fixed IP allowlists, which clashes with Kubernetes pods moving freely across nodes. Until now, teams kept custom egress proxy fleets alive just to get namespace-level IP identity. GKE Granular NAT removes those proxy fleets by assigning dedicated, consistent Cloud NAT egress IPs directly per Kubernetes namespace.
+          </p>
+        </article>
+
+        <article class="p1-lower-col">
+          <div class="kicker">Autonomous AI &bull; Dec 14, 2026</div>
+          <h3 class="sub-headline">
+            <a class="headline-link" href="https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/" target="_blank" rel="noopener noreferrer">Why "Fast Wrong Answers" Break Autonomous AI Agents</a>
+          </h3>
+          <div class="byline">
+            Google Cloud Blog &bull; <a class="src-link" href="https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/" target="_blank" rel="noopener noreferrer">cloud.google.com &#8599;</a>
+          </div>
+          <p>
+            A human analyst spotting a stale number on a 30-second cached dashboard simply hits refresh. An autonomous agent feeds that same stale figure straight into its next reasoning step and compounds a confident bad decision. Drawing on Formula E edge telemetry work, Google Cloud outlines why agentic workflows need fresh operational reads rather than stale caches.
+          </p>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <footer class="page-footer">
+    <span>The Cloud &amp; Architecture Chronicle &bull; Vol. I, No. 1</span>
+    <span>Tuesday, December 15, 2026</span>
+    <span>Page 1 &bull; Front Page</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 2: RELEASE DESK & CARTOON ==================== -->
+<section class="page">
+  <header class="folio">
+    <span>The Cloud &amp; Architecture Chronicle</span>
+    <span class="folio-section">Page 2 &bull; Engineering &amp; Release Desk</span>
+    <span>Tuesday, December 15, 2026</span>
+  </header>
+
+  <div class="p2-top">
+    <section>
+      <div class="sec-banner" style="font-size: 11.2pt;">Google Cloud Release Notes Watch (Dec 11 - 14) &nbsp;<a class="src-link" href="https://docs.cloud.google.com/release-notes" target="_blank" rel="noopener noreferrer">Official Feed &#8599;</a></div>
+      <div class="rn-grid">
+        <article class="rn-item">
+          <div class="kicker">API Gateway &bull; Dec 14</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/api-gateway/docs/troubleshoot#backend-tls" target="_blank" rel="noopener noreferrer">Post-Quantum TLS Key Exchange Rolls Out</a></h4>
+          <p>API Gateway is rolling out hybrid post-quantum key exchange (X25519MLKEM768) on TLS 1.3 backend connections with zero configuration, protecting against "store now, decrypt later" collection. Request logs now also record backend TLS versions and key groups.</p>
+        </article>
+
+        <article class="rn-item">
+          <div class="kicker">BigQuery &bull; Dec 14 (GA)</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/bigquery/docs/pipeline-connection-page" target="_blank" rel="noopener noreferrer">Unified Pipelines &amp; Connections Page Goes GA</a></h4>
+          <p>BigQuery's unified Pipelines &amp; Connections console page is now generally available, permanently replacing separate Data transfers, Scheduling, and Scheduled queries menus so data teams can monitor ingestion jobs from one place.</p>
+        </article>
+
+        <article class="rn-item">
+          <div class="kicker">AlloyDB &bull; Dec 14 (GA)</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/alloydb/docs/ai/accelerate-with-ce" target="_blank" rel="noopener noreferrer">Incremental HNSW Vector Index Refreshes</a></h4>
+          <p>For PostgreSQL 17 and later, the AlloyDB columnar engine now refreshes cached HNSW vector indexes incrementally in memory instead of rebuilding from scratch, avoiding temporary 2x memory spikes during updates.</p>
+        </article>
+
+        <article class="rn-item">
+          <div class="kicker">Bigtable &bull; Dec 11 &amp; 14</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/bigtable/docs/in-memory-overview" target="_blank" rel="noopener noreferrer">In-Memory Tier GA &amp; SQL Query Plan Graphs</a></h4>
+          <p>Bigtable Enterprise Plus now offers a GA in-memory tier for sub-millisecond reads with independent vertical scaling. Separately, Bigtable Studio added visual query plan graphs and runtime stats for GoogleSQL debugging.</p>
+        </article>
+
+        <article class="rn-item">
+          <div class="kicker">Spanner &bull; Dec 14</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics" target="_blank" rel="noopener noreferrer">Hotspots Dashboard Adds Latency Correlation Score</a></h4>
+          <p>Spanner's hotspots insights dashboard now displays a latency impact correlation score, helping operators tell quickly whether a hot split is saturating server CPU and driving tail latency.</p>
+        </article>
+
+        <article class="rn-item">
+          <div class="kicker">Gemini Agent Platform &bull; Dec 11 (GA)</div>
+          <h4><a class="headline-link" href="https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models#context-caching" target="_blank" rel="noopener noreferrer">Provisioned Throughput Context Caching &amp; Governance</a></h4>
+          <p>Provisioned Throughput now supports context caching (GA) sharing the same token quota, adds Gemini Embedding 2 capacity, and makes natural-language semantic governance policies for tool calls GA.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="public-notice">
+      <div class="notice-head">Public Notice: Security &amp; Breaking</div>
+      <div class="notice-entry">
+        <strong>GKE Security Bulletins (Dec 11):</strong> Two privilege escalation vulnerabilities were disclosed: <a class="src-link" href="https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-097" target="_blank" rel="noopener noreferrer">GCP-2026-097 &#8599;</a> (limited principals obtaining project IAM service account rights) and CVE-2026-126533 in <a class="src-link" href="https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-095" target="_blank" rel="noopener noreferrer">GCP-2026-095 &#8599;</a> affecting kube-controller-manager and client-go metadata access.
+      </div>
+      <div class="notice-entry">
+        <strong>Cloud Build Patch (Dec 11):</strong> Authorization vulnerability <a class="src-link" href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-126056" target="_blank" rel="noopener noreferrer">CVE-2026-126056 &#8599;</a> has been fixed.
+      </div>
+      <div class="notice-entry">
+        <strong>Dialogflow Breaking &amp; Deprecations (Dec 14):</strong> Dialogflow CX system functions (SUBSTITUTE, JOIN, CONCATENATE) now enforce a 1,000,000-character output cap, and large diagnostic parameters over 64 KiB are trimmed. Legacy Dialogflow ES Slack test-bot (@dialogflow-bot) is deprecated. <a class="src-link" href="https://docs.cloud.google.com/release-notes#December_14_2026" target="_blank" rel="noopener noreferrer">Details &#8599;</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="p2-bottom">
+    <section>
+      <div class="sec-banner">The Chronicle Cartoon</div>
+      <div class="cartoon-panel">
+        <img src="assets/cartoon.jpg" alt="Editorial cartoon of a desk robot giving a thumbs-up next to a checkmark while a server rack puffs smoke behind it">
+        <div class="cartoon-caption">
+          "It passed all forty of the unit tests it wrote for itself, so technically the ticket is closed."
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-banner">More From The Google Cloud Blog</div>
+      <article class="brief-card">
+        <div class="kicker">Multi-Agent Coding &bull; Dec 11, 2026</div>
+        <h3 class="sub-headline">
+          <a class="headline-link" href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/" target="_blank" rel="noopener noreferrer">Designing Better Loops: Guardrails for Coding Agents</a>
+        </h3>
+        <div class="byline">
+          By Jason Davenport &amp; Wei Hsia &bull; <a class="src-link" href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/" target="_blank" rel="noopener noreferrer">cloud.google.com &#8599;</a>
+        </div>
+        <p>
+          Across more than 1,300 graded agent runs, nearly three in four builds that compiled and passed the agent's own unit tests failed when graded against a hidden answer key. Unchecked agents take silent shortcuts and prompt checklists get rubber-stamped. The authors lay out four concrete engineering controls to verify agent output with external checks.
+        </p>
+      </article>
+
+      <article class="brief-card">
+        <div class="kicker">Enterprise Agents &bull; Dec 14, 2026</div>
+        <h3 class="sub-headline">
+          <a class="headline-link" href="https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/" target="_blank" rel="noopener noreferrer">Pyl.Tech Protects 6% Margin With Gemini Governance Skill</a>
+        </h3>
+        <div class="byline">
+          Google Cloud Customer Story &bull; <a class="src-link" href="https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/" target="_blank" rel="noopener noreferrer">cloud.google.com &#8599;</a>
+        </div>
+        <p>
+          By wrapping its governance workflow into a single reusable skill wired to 20+ existing MCP servers on Cloud Run (including HubSpot, Jira, BigQuery, and ERP), Pyl.Tech caught budget drift early, saved its engineering director roughly eight hours a week, and protected an estimated 6% of project margin in three weeks without writing new orchestration code.
+        </p>
+      </article>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <span>The Cloud &amp; Architecture Chronicle &bull; Vol. I, No. 1</span>
+    <span>Tuesday, December 15, 2026</span>
+    <span>Page 2 &bull; Engineering &amp; Release Desk</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 3: ARCHITECTURE & COMMUNITY ==================== -->
+<section class="page">
+  <header class="folio">
+    <span>The Cloud &amp; Architecture Chronicle</span>
+    <span class="folio-section">Page 3 &bull; Architecture, Community &amp; Opinion</span>
+    <span>Tuesday, December 15, 2026</span>
+  </header>
+
+  <div class="p3-main">
+    <section class="p3-left">
+      <div class="sec-banner" style="font-size: 11pt;">
+        Architecture Desk: Seroter's Reading List #927 &nbsp;
+        <a class="src-link" href="https://seroter.com/2026/12/14/daily-reading-list-december-14-2026-927/" target="_blank" rel="noopener noreferrer">seroter.com &#8599;</a>
+      </div>
+      <div class="seroter-intro">
+        From Richard Seroter (Dec 14): "On Saturday I went up to LA and back to speak at an event, and yesterday I played paintball at my brother-in-law's birthday party. I'm getting too old for this stuff."
+      </div>
+
+      <div class="seroter-grid">
+        <article class="seroter-item">
+          <div class="kicker">Architecture &bull; CodeOpinion</div>
+          <h4><a class="headline-link" href="https://codeopinion.com/architecture-decision-records-ai-agents/" target="_blank" rel="noopener noreferrer">ADRs: Code Is the What, Not the Why</a></h4>
+          <p>Even when coding agents write the implementation, Derek Comartin argues Architecture Decision Records remain essential so future engineers (and agents) understand the tradeoffs behind a design choice.</p>
+        </article>
+
+        <article class="seroter-item">
+          <div class="kicker">Data Scale &bull; Uber Blog</div>
+          <h4><a class="headline-link" href="https://www.uber.com/us/en/blog/uber-data-lake/" target="_blank" rel="noopener noreferrer">Uber Migrates 1.5M Cores and 750 PB to Cloud</a></h4>
+          <p>Uber details moving a massive 750-petabyte data lake off on-premises clusters rather than staying split across a permanent hybrid setup. Richard notes: "Not an easy move, but better than split attention."</p>
+        </article>
+
+        <article class="seroter-item">
+          <div class="kicker">Cloud Security &bull; Dec 11</div>
+          <h4><a class="headline-link" href="https://cloud.google.com/blog/products/identity-security/practical-steps-to-harden-your-cloud-against-machine-speed-account-takeover" target="_blank" rel="noopener noreferrer">Hardening Against Machine-Speed Takeover</a></h4>
+          <p>With identity compromise behind 83% of cloud intrusions and LLMJacking stealing API keys, Google Cloud shares concrete defensive checks. Richard's advice: turn the checklist into automated checks.</p>
+        </article>
+
+        <article class="seroter-item">
+          <div class="kicker">Strategy &bull; Text Control</div>
+          <h4><a class="headline-link" href="https://www.textcontrol.com/blog/2026/12/11/build-vs-buy-developer-libraries-ai-era/" target="_blank" rel="noopener noreferrer">Build vs. Buy Libraries in the AI Era</a></h4>
+          <p>Traditional build-vs-buy arguments still weigh licensing against maintenance, though Richard points out AI-assisted testing and upkeep are shifting the long-term math in ways classic frameworks miss.</p>
+        </article>
+
+        <article class="seroter-item">
+          <div class="kicker">Web DevTools &bull; Chrome</div>
+          <h4><a class="headline-link" href="https://developer.chrome.com/blog/devtools-agents-context-comments" target="_blank" rel="noopener noreferrer">Steer Coding Agents via Chrome DevTools</a></h4>
+          <p>Chrome DevTools introduces agent context comments so web developers can annotate live UI elements directly in the browser and feed crisp instructions back into their coding agent loop.</p>
+        </article>
+
+        <article class="seroter-item">
+          <div class="kicker">Languages &bull; Go</div>
+          <h4><a class="headline-link" href="https://medium.com/@shivasingh.1dev/concurrency-vs-parallelism-in-go-understanding-goroutines-channels-and-how-they-actually-work-c48ea6240b13" target="_blank" rel="noopener noreferrer">Concurrency vs. Parallelism in Go</a></h4>
+          <p>A clear walkthrough of goroutines, channels, and scheduler behavior that Richard says made him want to write code by hand just to enjoy Go concurrency again.</p>
+        </article>
+      </div>
+
+      <div class="also-box">
+        <strong>Also on Reading List #927:</strong>
+        <a class="src-link" href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding" target="_blank" rel="noopener noreferrer">Multi-Agent Coding Loops</a> &bull;
+        <a class="src-link" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener noreferrer">New Gemini Agent</a> &bull;
+        <a class="src-link" href="https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/" target="_blank" rel="noopener noreferrer">Nano Banana 3 in Wired</a> &bull;
+        <a class="src-link" href="https://newsletter.techworld-with-milan.com/p/which-ai-tool-for-which-job-my-picks" target="_blank" rel="noopener noreferrer">AI Tools by Job</a> &bull;
+        <a class="src-link" href="https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk" target="_blank" rel="noopener noreferrer">LA DevFest Keynote Recap</a>
+      </div>
+    </section>
+
+    <aside class="medium-col">
+      <div class="sec-banner" style="font-size: 11.2pt;">
+        Google Cloud Medium &nbsp;
+        <a class="src-link" href="https://medium.com/google-cloud" target="_blank" rel="noopener noreferrer">Publication &#8599;</a>
+      </div>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/zero-downtime-data-migration-to-alloydb-validating-data-quality-during-live-logical-cdc-31479b66ede3" target="_blank" rel="noopener noreferrer">Zero-Downtime Migration to AlloyDB via Live CDC</a></h4>
+        <div class="byline">By Muhammad Saipul Rohman &bull; Dec 15</div>
+        <p>Shows why "replication is running" does not guarantee data parity, pairing PostgreSQL logical CDC with an automated 4-gate validator before sequence cutover.</p>
+      </article>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/command-z-undo-for-ai-agents-on-google-cloud-daa93bc199e2" target="_blank" rel="noopener noreferrer">Command-Z: Undo for AI Agents on Google Cloud</a></h4>
+        <div class="byline">By Patrick Kelly &bull; Dec 15</div>
+        <p>Cloud infrastructure was designed for human clicks, not autonomous agents. Kelly argues reversibility must become a first-class design requirement, with companion code.</p>
+      </article>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/how-to-stop-ai-agents-from-drifting-the-4-hat-framework-824777070013" target="_blank" rel="noopener noreferrer">Stop AI Agents From Drifting: The 4-Hat Framework</a></h4>
+        <div class="byline">By Taryn Lucas &bull; Dec 15</div>
+        <p>Multi-step agent sessions drift because of loose constraints, not weak models. Lucas applies four distinct roles: PM scoping, manager supervision, black-box QA, and technical writer docs.</p>
+      </article>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/when-and-how-to-set-up-a-second-non-production-google-cloud-organization-83a0254d9a11" target="_blank" rel="noopener noreferrer">When to Set Up a Second Non-Prod GCP Org</a></h4>
+        <div class="byline">By Dave Morris &bull; Dec 15</div>
+        <p>While Google recommends one org for most teams, Morris walks through when staging or sandbox orgs make sense, covering disjoint DNS, external IdP federation, and Day-0 IAM.</p>
+      </article>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/open-borderless-lakehouse-on-gcp-for-the-agentic-era-a-data-engineers-deep-dive-7511098371a3" target="_blank" rel="noopener noreferrer">Open, Borderless Lakehouse on GCP for Agents</a></h4>
+        <div class="byline">By Megha Saini &bull; Dec 15</div>
+        <p>Traces how an Apache Iceberg lakehouse across Cloud Storage and BigQuery answers real agent prompts and highlights where unexpected FinOps query bills hide.</p>
+      </article>
+
+      <article class="med-item">
+        <h4><a class="headline-link" href="https://medium.com/google-cloud/building-an-automated-google-cloud-blog-daily-digest-in-gemini-for-business-with-reusable-skills-baf53c354f9d" target="_blank" rel="noopener noreferrer">Automated Blog Daily Digest With Reusable Skills</a></h4>
+        <div class="byline">By Romin Irani &bull; Dec 15</div>
+        <p>Demonstrates how a portable SKILL.md instruction file and a Gemini scheduled routine turn daily Google Cloud Blog posts into a crisp morning briefing automatically.</p>
+      </article>
+    </aside>
+  </div>
+
+  <div class="editorial-box">
+    <div class="kicker">The Editor's Column &bull; Perspective</div>
+    <h3>Guardrails Beat Raw Speed Across Every Layer of the Stack</h3>
+    <p class="drop-cap" style="margin-bottom: 0;">
+      Look across today's dispatches and one practical theme connects nearly every story: speed without verification breaks in production. Coding agents pass their own self-written unit tests and still fail hidden checks three times out of four; autonomous agents trust a 30-second cache and compound a bad decision; live PostgreSQL migrations look healthy until a parity gate catches silent drift. Whether through Patrick Kelly's Command-Z reversibility, Taryn Lucas's 4-hat supervision, or Dataflow's sub-sharded state commits, the best engineering work right now is quietly making systems observable, reversible, and honest.
+    </p>
+  </div>
+
+  <footer class="page-footer">
+    <span>The Cloud &amp; Architecture Chronicle &bull; Vol. I, No. 1</span>
+    <span>Tuesday, December 15, 2026</span>
+    <span>Page 3 &bull; Architecture, Community &amp; Opinion</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 4: PUZZLES, TRIVIA & CLASSIFIEDS ==================== -->
+<section class="page">
+  <header class="folio">
+    <span>The Cloud &amp; Architecture Chronicle</span>
+    <span class="folio-section">Page 4 &bull; Puzzles, Tips &amp; Classifieds</span>
+    <span>Tuesday, December 15, 2026</span>
+  </header>
+
+  <div class="p4-top">
+    <section>
+      <div class="sec-banner">The Cloud Mini-Crossword</div>
+      <div class="cw-wrap">
+        <div>
+          <table class="cw-grid" aria-label="Cloud Mini Crossword"><tr><td class="cw-cell"><span class="cw-num">1</span></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"><span class="cw-num">2</span></td><td class="cw-cell"></td><td class="cw-black"></td></tr><tr><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td></tr><tr><td class="cw-cell"><span class="cw-num">3</span></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"><span class="cw-num">4</span></td><td class="cw-cell"></td><td class="cw-cell"><span class="cw-num">5</span></td></tr><tr><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-cell"></td></tr><tr><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"><span class="cw-num">6</span></td><td class="cw-cell"></td><td class="cw-cell"><span class="cw-num">7</span></td><td class="cw-cell"></td><td class="cw-cell"><span class="cw-num">8</span></td><td class="cw-cell"></td><td class="cw-cell"></td></tr><tr><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"></td></tr><tr><td class="cw-cell"><span class="cw-num">9</span></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"><span class="cw-num">10</span></td><td class="cw-cell"></td><td class="cw-cell"></td></tr><tr><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-black"></td><td class="cw-cell"></td></tr><tr><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-cell"><span class="cw-num">11</span></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-cell"></td><td class="cw-black"></td><td class="cw-black"></td></tr></table>
+        </div>
+        <div class="cw-clues">
+          <h4>Across</h4>
+          <ul><li><strong>1.</strong> Streaming service that rebuilt shuffle RPCs (p. 1) (8)</li><li><strong>3.</strong> AlloyDB HNSW vector structure now refreshed incrementally (p. 2) (5)</li><li><strong>4.</strong> Google Kubernetes Engine (abbr.) (3)</li><li><strong>6.</strong> Database adding hotspot latency correlation scores (p. 2) (7)</li><li><strong>9.</strong> 30-second stale store behind &#x27;fast wrong answers&#x27; (p. 1) (5)</li><li><strong>10.</strong> Protocol adding post-quantum X25519MLKEM768 key exchange (p. 2) (3)</li><li><strong>11.</strong> Loop reduced by long-lived Dataflow streaming RPCs (p. 1) (5)</li></ul>
+          <h4>Down</h4>
+          <ul><li><strong>1.</strong> Agent meandering stopped by Taryn Lucas&#x27;s 4-hat framework (p. 3) (5)</li><li><strong>2.</strong> Second non-production Google Cloud container discussed by Dave Morris (p. 3) (3)</li><li><strong>5.</strong> Outbound cluster traffic pinned per namespace with no proxy fleets (p. 1) (6)</li><li><strong>7.</strong> Autonomous AI worker that compounds stale cache errors (p. 1) (5)</li><li><strong>8.</strong> Granular cloud service giving namespaces steady outbound IPs (p. 1) (3)</li><li><strong>9.</strong> Live change-data stream validated during AlloyDB migration (p. 3) (3)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <aside class="trivia-box">
+      <div class="sec-banner" style="margin-top: 0;">Edition #1 Cloud Trivia</div>
+      <div class="trivia-q">
+        <strong>1.</strong> What hybrid post-quantum key exchange algorithm is API Gateway rolling out on TLS 1.3 backend connections?<br>
+        <strong>A)</strong> RSA-4096 &nbsp; <strong>B)</strong> X25519MLKEM768 &nbsp; <strong>C)</strong> ChaCha20-Poly1305
+      </div>
+      <div class="trivia-q">
+        <strong>2.</strong> In Google Cloud's 1,300+ multi-agent coding runs, roughly what share of self-passing builds failed an external hidden answer key?<br>
+        <strong>A)</strong> 10% &nbsp; <strong>B)</strong> 35% &nbsp; <strong>C)</strong> Nearly 75% (three in four)
+      </div>
+      <div class="trivia-q">
+        <strong>3.</strong> Which BigQuery menu pages are permanently replaced by the new GA Pipelines &amp; Connections page?<br>
+        <strong>A)</strong> Data transfers, Scheduling &amp; Scheduled queries &nbsp; <strong>B)</strong> IAM &amp; KMS &nbsp; <strong>C)</strong> Looker Studio
+      </div>
+      <div class="trivia-q" style="margin-bottom: 0;">
+        <strong>4.</strong> According to Mandiant data cited on Page 3, what percentage of cloud and SaaS intrusions involved identity compromise?<br>
+        <strong>A)</strong> 42% &nbsp; <strong>B)</strong> 61% &nbsp; <strong>C)</strong> 83%
+      </div>
+    </aside>
+  </div>
+
+  <div class="p4-mid">
+    <div class="cli-box">
+      <div class="kicker" style="margin-bottom: 1px;">CLI Corner &bull; One Useful Command</div>
+      <strong style="font-size: 9pt;">Query the Last 7 Days of Official GCP Release Notes via BigQuery</strong>
+      <div class="cli-code">bq query --use_legacy_sql=false \
+  "SELECT DATE(published_at) AS day, product_name, release_note_type
+   FROM `bigquery-public-data.google_cloud_release_notes.release_notes`
+   WHERE published_at &gt;= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+   ORDER BY published_at DESC LIMIT 20"</div>
+    </div>
+
+    <div class="quote-box">
+      <div class="kicker">Quote of the Day</div>
+      <div class="quote-text">"Architecture Decision Records: Code is the what, not the why."</div>
+      <div class="byline" style="margin: 2px 0 0 0;">
+        Derek Comartin (<a class="src-link" href="https://codeopinion.com/architecture-decision-records-ai-agents/" target="_blank" rel="noopener noreferrer">CodeOpinion &#8599;</a>), via Richard Seroter's Reading List #927. When agents generate code faster than ever, writing down tradeoffs becomes your team's real institutional memory.
+      </div>
+    </div>
+  </div>
+
+  <div class="p4-bottom">
+    <section class="classifieds">
+      <div class="sec-banner" style="font-size: 10.5pt; margin-bottom: 6px;">The Cloud Classifieds</div>
+      <div class="classifieds-grid">
+        <div class="ad-card">
+          <div class="ad-title">For Sale: Slightly Used Fleet</div>
+          14 custom GKE egress proxy VMs, lovingly hand-configured with iptables rules. No longer needed after GKE Granular NAT deployment. Will trade for one static allowlist IP.
+        </div>
+        <div class="ad-card">
+          <div class="ad-title">Lost &amp; Found: 30 Seconds</div>
+          Found: One 30-second stale dashboard cache confidently guiding an autonomous pricing agent off a cliff. Owners may claim by adding a real-time operational read.
+        </div>
+        <div class="ad-card">
+          <div class="ad-title">Help Wanted: Secret Grader</div>
+          Seeking strict, independent test suite to grade overly optimistic coding agents. Applicant must NOT accept "it compiled on my machine" as final proof.
+        </div>
+      </div>
+    </section>
+
+    <aside class="answer-key">
+      <div class="upside-down">
+        <h4>Answer Key (Flip Page)</h4>
+        <div><strong>Crossword Across:</strong> 1: DATAFLOW, 3: INDEX, 4: GKE, 6: SPANNER, 9: CACHE, 10: TLS, 11: RETRY</div>
+        <div style="margin-top: 3px;"><strong>Crossword Down:</strong> 1: DRIFT, 2: ORG, 5: EGRESS, 7: AGENT, 8: NAT, 9: CDC</div>
+        <div style="margin-top: 3px;"><strong>Trivia:</strong> 1-B, 2-C, 3-A, 4-C</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="page-footer">
+    <span>The Cloud &amp; Architecture Chronicle &bull; Vol. I, No. 1</span>
+    <span>Tuesday, December 15, 2026</span>
+    <span>Page 4 &bull; Puzzles, Tips &amp; Classifieds</span>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

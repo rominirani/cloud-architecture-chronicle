@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cloud &amp; Architecture Chronicle | Daily Newsprint Broadsheet</title>
+<meta name="description" content="A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.">
+<link rel="alternate" type="application/rss+xml" title="The Cloud &amp; Architecture Chronicle RSS" href="feed.xml">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #E8E1CF;
+    color: #181715;
+    font-family: 'Charter', 'Georgia', 'Iowan Old Style', serif;
+    line-height: 1.45;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sheet {
+    max-width: 980px;
+    margin: 24px auto 40px auto;
+    background: #FAF6EC;
+    border: 1px solid #C2B8A3;
+    box-shadow: 0 8px 28px rgba(24, 23, 21, 0.16);
+    padding: 28px 34px 24px 34px;
+  }
+
+  .masthead {
+    display: grid;
+    grid-template-columns: 175px 1fr 175px;
+    gap: 16px;
+    align-items: center;
+    border-bottom: 4px double #181715;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+  }
+
+  .ear-box {
+    border: 1px solid #181715;
+    background: #F1EBE0;
+    padding: 8px 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.38;
+  }
+
+  .ear-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    color: #8B261D;
+    border-bottom: 1px solid #B5AC9C;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+
+  .masthead-center {
+    text-align: center;
+  }
+
+  .paper-title {
+    font-family: 'Baskerville', 'Georgia', 'Times New Roman', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    margin: 0;
+  }
+
+  .paper-sub {
+    font-style: italic;
+    font-size: 14px;
+    color: #46413B;
+    margin-top: 6px;
+  }
+
+  .dateline-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid #181715;
+    border-bottom: 2px solid #181715;
+    padding: 6px 2px;
+    margin-bottom: 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+
+  .dateline-bar a {
+    color: #1F4B6E;
+  }
+
+  .dateline-bar a:hover {
+    text-decoration: underline;
+  }
+
+  .kicker {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+    color: #8B261D;
+    margin-bottom: 5px;
+  }
+
+  .sec-banner {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-top: 2px solid #181715;
+    border-bottom: 1px solid #181715;
+    padding: 5px 0;
+    margin: 24px 0 14px 0;
+  }
+
+  /* Latest Edition Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    align-items: start;
+    background: #F4EFE3;
+    border: 2px solid #181715;
+    padding: 18px 20px;
+  }
+
+  .hero-headline {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.12;
+    margin: 0 0 8px 0;
+  }
+
+  .headline-link {
+    border-bottom: 1px dotted #8C8272;
+  }
+
+  .headline-link:hover {
+    border-bottom-color: #181715;
+  }
+
+  .hero-deck {
+    font-style: italic;
+    font-size: 15px;
+    color: #3D3832;
+    margin: 0 0 12px 0;
+  }
+
+  .hero-teasers {
+    margin: 0 0 12px 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: #2E2A25;
+  }
+
+  .hero-teasers li {
+    margin-bottom: 5px;
+  }
+
+  .desk-callout {
+    background: #FAF6EC;
+    border: 1px solid #B5AC9C;
+    padding: 7px 10px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .track-badge {
+    display: inline-block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #8B261D;
+    color: #FAF6EC;
+    padding: 2px 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .hero-actions,
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .btn-solid {
+    display: inline-block;
+    background: #181715;
+    color: #FAF6EC;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1.5px solid #181715;
+    border-radius: 2px;
+  }
+
+  .btn-solid:hover {
+    background: #8B261D;
+    border-color: #8B261D;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    background: #FAF6EC;
+    color: #181715;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1.5px solid #181715;
+    border-radius: 2px;
+  }
+
+  .btn-outline:hover {
+    background: #EFE8D8;
+  }
+
+  .hero-thumb-link {
+    display: block;
+    border: 1px solid #181715;
+    background: #FAF6EC;
+    padding: 6px;
+  }
+
+  .hero-thumb-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+
+  /* Archive Grid */
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .archive-card {
+    border: 1px solid #181715;
+    background: #F6F1E5;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-thumb {
+    display: block;
+    border-bottom: 1px solid #C2B8A3;
+    background: #FAF6EC;
+    padding: 6px;
+  }
+
+  .card-thumb img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+
+  .card-body {
+    padding: 12px 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-body h3 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 0 0 6px 0;
+  }
+
+  .card-deck {
+    font-size: 13.5px;
+    color: #3D3832;
+    margin: 0 0 12px 0;
+    flex: 1;
+  }
+
+  .card-actions .btn-solid,
+  .card-actions .btn-outline {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  /* Reader Feedback Strip */
+  .feedback-strip {
+    margin-top: 24px;
+    border: 2px solid #181715;
+    outline: 1px solid #181715;
+    outline-offset: -5px;
+    background: #F1EBE0;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .feedback-strip-left {
+    max-width: 640px;
+  }
+
+  .feedback-strip h3 {
+    font-family: 'Baskerville', 'Georgia', serif;
+    font-size: 17px;
+    margin: 0 0 4px 0;
+  }
+
+  .feedback-strip p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #2E2A25;
+  }
+
+  .feedback-qr {
+    background: #FFFFFF;
+    border: 1px solid #181715;
+    padding: 4px;
+  }
+
+  .feedback-qr img {
+    width: 78px;
+    height: 78px;
+    display: block;
+    image-rendering: pixelated;
+  }
+
+  .site-footer {
+    margin-top: 20px;
+    border-top: 1.5px solid #181715;
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: #534D45;
+  }
+
+  .site-footer a {
+    color: #1F4B6E;
+    font-weight: 600;
+  }
+
+  @media (max-width: 780px) {
+    .sheet {
+      margin: 0;
+      padding: 18px 16px;
+      border: none;
+    }
+
+    .masthead {
+      grid-template-columns: 1fr;
+    }
+
+    .ear-box {
+      display: none;
+    }
+
+    .paper-title {
+      font-size: 26px;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .archive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="ear-box">
+        <div class="ear-title">Edition Desk</div>
+        <strong>3 Published Issues</strong><br>
+        4-Page Broadsheet<br>
+        HTML + Clickable PDF<br>
+        Published Weekdays
+      </div>
+      <div class="masthead-center">
+        <h1 class="paper-title">The Cloud &amp; Architecture Chronicle</h1>
+        <div class="paper-sub">Google Cloud News, Release Notes, Architecture Musings &amp; Community Builder Stories</div>
+      </div>
+      <div class="ear-box">
+        <div class="ear-title">Curator &amp; Feed</div>
+        Curated by <strong>Romin Irani</strong><br>
+        14 Live Cloud Feeds<br>
+        <a href="feed.xml" style="color:#1F4B6E;font-weight:700;">Subscribe via RSS &#8599;</a><br>
+        <a href="latest/" style="color:#1F4B6E;font-weight:700;">Latest Issue Link &#8599;</a>
+      </div>
+    </header>
+
+    <div class="dateline-bar">
+      <span>Latest Edition: Thursday, December 17, 2026</span>
+      <span>100% Attributable &amp; Clickable Links</span>
+      <span><a href="https://forms.gle/AYmdmG2pJhnoFja46" target="_blank" rel="noopener noreferrer">Tell the Editor &#8599;</a></span>
+    </div>
+
+    <section class="hero" aria-label="Latest edition">
+      <div>
+        <div class="kicker">Latest Issue &bull; Vol. I, No. 3 &bull; Thursday, December 17, 2026</div>
+        <h2 class="hero-headline">
+          <a class="headline-link" href="editions/2026-12-17/">Dataflow Shifts Streaming From Reactive Lag to Scheduled Autoscaling</a>
+        </h2>
+        <p class="hero-deck">Now GA at no extra feature cost, cron-driven capacity schedules and three backlog latency tiers let teams pre-scale ahead of traffic spikes or trade seconds for lower worker spend.</p>
+        <ul class="hero-teasers"><li>Page 2 • Release Desk: GCP &amp; AI Release Wire (Gemini Titanium, Harbor, GKE Agent Identity, ADK Java 2.0), Cloud Obituaries, Cartoon &amp; House Ad.</li><li>Page 3 • Architecture: Seroter #929, Around the Ecosystem (K8s v1.38, CNCF, Dev.to, Go), Watch Tonight YouTube box, 6 Medium guides &amp; Editorial.</li><li>Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (Security), Thought of the Day &amp; Cloud Almanac, Classifieds.</li></ul>
+        <div class="desk-callout"><span class="track-badge">SECURITY</span> <strong>5-Minute Learning Desk:</strong> Stop Token Replay With Agent Identity for GKE (GA)</div>
+        <div class="hero-actions">
+          <a class="btn-solid" href="editions/2026-12-17/">Read Today's Paper (Browser)</a>
+          <a class="btn-outline" href="editions/2026-12-17/cloud-architecture-chronicle-2026-12-17.pdf">Download 4-Page PDF (1533 KB)</a>
+        </div>
+      </div>
+      <div>
+        <a class="hero-thumb-link" href="editions/2026-12-17/"><img src="editions/2026-12-17/assets/frontpage-2026-12-17.jpg" alt="Front-page editorial etching for Thursday, December 17, 2026"></a>
+      </div>
+    </section>
+
+    <h2 class="sec-banner">Newsstand Archive (3 Issues)</h2>
+    <section class="archive-grid" aria-label="All published editions">
+      <article class="archive-card">
+          <a class="card-thumb" href="editions/2026-12-17/"><img src="editions/2026-12-17/assets/frontpage-2026-12-17.jpg" alt="Front-page etching for Thursday, December 17, 2026"></a>
+          <div class="card-body">
+            <div class="kicker">Vol. I, No. 3 &bull; Thursday, December 17, 2026</div>
+            <h3><a class="headline-link" href="editions/2026-12-17/">Dataflow Shifts Streaming From Reactive Lag to Scheduled Autoscaling</a></h3>
+            <p class="card-deck">Now GA at no extra feature cost, cron-driven capacity schedules and three backlog latency tiers let teams pre-scale ahead of traffic spikes or trade seconds for lower worker spend.</p>
+            <div class="card-actions">
+              <a class="btn-solid" href="editions/2026-12-17/">Read in Browser</a>
+              <a class="btn-outline" href="editions/2026-12-17/cloud-architecture-chronicle-2026-12-17.pdf">PDF (1533 KB)</a>
+            </div>
+          </div>
+        </article>
+        <article class="archive-card">
+          <a class="card-thumb" href="editions/2026-12-16/"><img src="editions/2026-12-16/assets/frontpage-2026-12-16.jpg" alt="Front-page etching for Wednesday, December 16, 2026"></a>
+          <div class="card-body">
+            <div class="kicker">Vol. I, No. 2 &bull; Wednesday, December 16, 2026</div>
+            <h3><a class="headline-link" href="editions/2026-12-16/">How Snap Cut RL Training Time 2.7x on the Exact Same GKE GPUs</a></h3>
+            <p class="card-deck">By sharing one 800-token prefix pass across 32 candidates and clearing a throttled Ray head pod, Snap trimmed 500 reinforcement learning steps from 7.4 hours to 2.8 hours on H100 nodes.</p>
+            <div class="card-actions">
+              <a class="btn-solid" href="editions/2026-12-16/">Read in Browser</a>
+              <a class="btn-outline" href="editions/2026-12-16/cloud-architecture-chronicle-2026-12-16.pdf">PDF (1433 KB)</a>
+            </div>
+          </div>
+        </article>
+        <article class="archive-card">
+          <a class="card-thumb" href="editions/2026-12-15/"><img src="editions/2026-12-15/assets/frontpage-illustration.jpg" alt="Front-page etching for Tuesday, December 15, 2026"></a>
+          <div class="card-body">
+            <div class="kicker">Vol. I, No. 1 &bull; Tuesday, December 15, 2026</div>
+            <h3><a class="headline-link" href="editions/2026-12-15/">Google Cloud Rebuilds Dataflow Streaming Shuffle Under the Hood</a></h3>
+            <p class="card-deck">Long-lived worker RPC streams and sub-sharded state commits cut tail latency and memory spikes for Streaming Engine pipelines, with zero config changes required.</p>
+            <div class="card-actions">
+              <a class="btn-solid" href="editions/2026-12-15/">Read in Browser</a>
+              <a class="btn-outline" href="editions/2026-12-15/cloud-architecture-chronicle-2026-12-15.pdf">PDF (1213 KB)</a>
+            </div>
+          </div>
+        </article>
+    </section>
+
+    <aside class="feedback-strip">
+      <div class="feedback-strip-left">
+        <div class="kicker">Tell The Editor</div>
+        <h3>Suggest a Cloud Topic, Architecture Tip, or Correction</h3>
+        <p>Every issue blends 14 official Google Cloud, Google AI, Kubernetes, CNCF, Dev.to, Medium, and architecture feeds into a 4-page daily read. Scan the QR code or tap <a href="https://forms.gle/AYmdmG2pJhnoFja46" target="_blank" rel="noopener noreferrer" style="color:#1F4B6E;font-weight:700;border-bottom:1px dotted #1F4B6E;">forms.gle/AYmdmG2pJhnoFja46 &#8599;</a> to share feedback.</p>
+      </div>
+      <a class="feedback-qr" href="https://forms.gle/AYmdmG2pJhnoFja46" target="_blank" rel="noopener noreferrer">
+        <img src="assets/feedback-qr.png" alt="QR code for reader feedback form">
+      </a>
+    </aside>
+
+    <footer class="site-footer">
+      <span>The Cloud &amp; Architecture Chronicle &bull; Curated by Romin Irani</span>
+      <span>
+        <a href="latest/">Latest Issue</a> &bull;
+        <a href="feed.xml">RSS Feed</a> &bull;
+        <a href="https://github.com/rominirani/cloud-architecture-chronicle" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Ignore local working files, raw feed dumps, QA renders, and uncompressed PDFs/art
+*
+!.gitignore
+!README.md
+!scripts/
+!scripts/publish_edition.py
+!docs/
+!docs/**
+.DS_Store
+__pycache__/
+*.pyc
