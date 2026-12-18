@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-18",
+    "volume_issue": "Vol. I, No. 4",
+    "dateline": "Friday, December 18, 2026",
+    "lead_headline": "1M RL Sandboxes in Under 28 Seconds: Scaling Agent Substrate on GKE",
+    "lead_deck": "Built on the open-source CNCF Sandbox runtime, Google Cloud's new env-rl rollout stack multiplexes kernel-isolated stateful agent actors above Kubernetes Pods to hit 1.9x the nearest public baseline with zero failures.",
+    "teasers": [
+      "Page 2 • Release Desk: GCP & AI Release Wire (CMEK GA, LiteRT, Managed A2A, Firestore MongoDB), Model Armor & Cortex Obituaries, Cartoon & House Ad.",
+      "Page 3 • Architecture: Seroter #930, Around the Ecosystem (K8s v1.38 WAS, Fowler, Dev.to, CNCF), Watch Tonight (SynthID), 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (SRE), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SRE",
+    "learning_topic": "Eject Sick Backends Fast With Load Balancer Outlier Detection",
+    "front_thumb": "editions/2026-12-18/assets/frontpage-2026-12-18.jpg",
+    "html_path": "editions/2026-12-18/",
+    "pdf_path": "editions/2026-12-18/cloud-architecture-chronicle-2026-12-18.pdf",
+    "pdf_size_kb": 1439
+  },
+  {
     "date": "2026-12-17",
     "volume_issue": "Vol. I, No. 3",
     "dateline": "Thursday, December 17, 2026",

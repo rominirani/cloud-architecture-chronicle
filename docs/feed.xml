@@ -5,7 +5,14 @@
     <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
     <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 10:53:56 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:14:16 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 4: 1M RL Sandboxes in Under 28 Seconds: Scaling Agent Substrate on GKE (2026-12-18)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-18/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-18/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Built on the open-source CNCF Sandbox runtime, Google Cloud&#x27;s new env-rl rollout stack multiplexes kernel-isolated stateful agent actors above Kubernetes Pods to hit 1.9x the nearest public baseline with zero failures. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-18/cloud-architecture-chronicle-2026-12-18.pdf.</description>
+    </item>
     <item>
       <title>Vol. I, No. 3: Dataflow Shifts Streaming From Reactive Lag to Scheduled Autoscaling (2026-12-17)</title>
       <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-17/</link>
