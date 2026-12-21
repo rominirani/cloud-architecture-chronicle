@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-21",
+    "volume_issue": "Vol. I, No. 5",
+    "dateline": "Monday, December 21, 2026",
+    "lead_headline": "Cut AI Coding Agent Token Costs in Half With Spanner Code Graphs",
+    "lead_deck": "Open-source SpannerCG indexes repository symbols, call paths, and cross-repo dependencies inside Spanner and exposes them via MCP, helping coding agents use up to 50% fewer tokens and 65% fewer tool calls.",
+    "teasers": [
+      "Page 2 • Release Desk: GCP & AI Release Wire (Apigee MCP, Gemini Helium GA, Java ADK 2.0, Titanium), Scheduler & TTS Obituaries, Cartoon & House Ad.",
+      "Page 3 • Architecture: Seroter #931, Around the Ecosystem (Istio & Go PQC, Cloudflare, Dev.to), Watch Tonight (Antigravity Swarms), 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (AI), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "AI",
+    "learning_topic": "Zero-Output-Token Routing With the Gemini Decisions API",
+    "front_thumb": "editions/2026-12-21/assets/frontpage-2026-12-21.jpg",
+    "html_path": "editions/2026-12-21/",
+    "pdf_path": "editions/2026-12-21/cloud-architecture-chronicle-2026-12-21.pdf",
+    "pdf_size_kb": 1404
+  },
+  {
     "date": "2026-12-18",
     "volume_issue": "Vol. I, No. 4",
     "dateline": "Friday, December 18, 2026",
