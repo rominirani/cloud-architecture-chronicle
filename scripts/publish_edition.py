@@ -24,6 +24,7 @@ BASE_DIR = os.path.realpath(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 SITE_BASE_URL = "https://rominirani.github.io/cloud-architecture-chronicle"
 FEEDBACK_URL = "https://forms.gle/AYmdmG2pJhnoFja46"
+SUBSTACK_URL = "https://gcptechnuggets.substack.com/s/the-cloud-and-architecture-chronicle"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SIPS_BIN = "/usr/bin/sips"
 GIT_BIN = "/usr/bin/git"
@@ -263,6 +264,7 @@ def build_web_reader_html(raw_html: str, meta: dict, pdf_filename: str) -> str:
   </div>
   <div class="web-toolbar-right">
     <a class="web-btn web-btn-primary" href="{esc(pdf_filename)}" download>Download 4-Page PDF</a>
+    <a class="web-btn" href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer">Subscribe by Email</a>
     <a class="web-btn" href="{esc(FEEDBACK_URL)}" target="_blank" rel="noopener noreferrer">Send Feedback</a>
   </div>
 </nav>
@@ -774,6 +776,7 @@ def render_newsstand_index(editions: list[dict]) -> str:
         <div class="ear-title">Curator &amp; Feed</div>
         Curated by <strong>Romin Irani</strong><br>
         14 Live Cloud Feeds<br>
+        <a href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer" style="color:#8B261D;font-weight:700;">Subscribe by Email &#8599;</a><br>
         <a href="feed.xml" style="color:#1F4B6E;font-weight:700;">Subscribe via RSS &#8599;</a><br>
         <a href="latest/" style="color:#1F4B6E;font-weight:700;">Latest Issue Link &#8599;</a>
       </div>
@@ -797,6 +800,7 @@ def render_newsstand_index(editions: list[dict]) -> str:
         <div class="hero-actions">
           <a class="btn-solid" href="{esc(latest["html_path"])}">Read Today's Paper (Browser)</a>
           <a class="btn-outline" href="{esc(latest["pdf_path"])}">Download 4-Page PDF ({latest["pdf_size_kb"]} KB)</a>
+          <a class="btn-outline" href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer">Subscribe by Email (Substack)</a>
         </div>
       </div>
       <div>
@@ -823,6 +827,7 @@ def render_newsstand_index(editions: list[dict]) -> str:
     <footer class="site-footer">
       <span>The Cloud &amp; Architecture Chronicle &bull; Curated by Romin Irani</span>
       <span>
+        <a href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer">Subscribe by Email</a> &bull;
         <a href="latest/">Latest Issue</a> &bull;
         <a href="feed.xml">RSS Feed</a> &bull;
         <a href="https://github.com/rominirani/cloud-architecture-chronicle" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -882,6 +887,404 @@ def render_rss_feed(editions: list[dict]) -> str:
   </channel>
 </rss>
 """
+
+
+def extract_social_highlights(edition_date: str) -> list[str]:
+    social_path = os.path.join(BASE_DIR, "data", f"social-{edition_date}.md")
+    if not os.path.isfile(social_path):
+        return []
+    with open(social_path, encoding="utf-8") as f:
+        text = f.read()
+
+    match = re.search(r"## LinkedIn Post.*?```(?:text)?\s*\n(.*?)```", text, re.S)
+    if not match:
+        return []
+
+    highlights: list[str] = []
+    for raw_line in match.group(1).splitlines():
+        line = raw_line.strip()
+        if re.match(r"^- Page [1-4]\b", line):
+            highlights.append(line[2:].strip())
+    return highlights
+
+
+def build_substack_bullets(meta: dict, highlights: list[str]) -> list[str]:
+    if highlights:
+        bullets = list(highlights)
+    else:
+        bullets = list(meta.get("teasers") or [])
+
+    track = (meta.get("learning_track") or "").strip()
+    topic = (meta.get("learning_topic") or "").strip()
+    if track and topic:
+        joined = " ".join(bullets).lower()
+        if topic.lower() not in joined:
+            bullets.append(f"5-Minute Learning Desk ({track}): {topic}")
+    return bullets
+
+
+def render_substack_markdown(meta: dict, highlights: list[str]) -> str:
+    vol_issue = meta["volume_issue"]
+    headline = meta["lead_headline"]
+    deck = meta["lead_deck"]
+    date_str = meta["date"]
+    dateline = meta["dateline"]
+
+    web_url = f'{SITE_BASE_URL}/{meta["html_path"]}'
+    pdf_url = f'{SITE_BASE_URL}/{meta["pdf_path"]}'
+    front_thumb = meta.get("front_thumb") or ""
+    front_img_url = f"{SITE_BASE_URL}/{front_thumb}" if front_thumb else ""
+
+    title_line = f"{vol_issue}: {headline}"
+    bullets = build_substack_bullets(meta, highlights)
+    bullet_lines = "\n".join(f"- {b}" for b in bullets)
+    img_md = f"![Front-page illustration for {dateline}]({front_img_url})\n\n" if front_img_url else ""
+
+    return f"""# Substack Email Draft: {title_line} ({date_str})
+
+- **Substack Section:** The Cloud & Architecture Chronicle ({SUBSTACK_URL})
+- **Post Title:** `{title_line}`
+- **Subtitle:** `{deck}`
+- **Front-Page Image URL:** `{front_img_url or "N/A"}`
+
+---
+
+{img_md}{deck}
+
+This weekday 4-page newsprint broadsheet brings together 14 live Google Cloud, Google AI, Release Notes, Kubernetes, CNCF, Medium, and architecture feeds in one printable, clickable issue.
+
+- **Read Today's 4-Page Web Edition:** {web_url}
+- **Download 4-Page Printable PDF ({meta["pdf_size_kb"]} KB):** {pdf_url}
+
+### Inside Today's 4 Pages
+
+{bullet_lines}
+
+---
+
+- Browse all back issues on the Newsstand: {SITE_BASE_URL}/
+- Suggest a topic or share feedback: {FEEDBACK_URL}
+"""
+
+
+def render_substack_html(meta: dict, highlights: list[str]) -> str:
+    vol_issue = meta["volume_issue"]
+    headline = meta["lead_headline"]
+    deck = meta["lead_deck"]
+    dateline = meta["dateline"]
+    date_str = meta["date"]
+
+    web_url = f'{SITE_BASE_URL}/{meta["html_path"]}'
+    pdf_url = f'{SITE_BASE_URL}/{meta["pdf_path"]}'
+    front_thumb = meta.get("front_thumb") or ""
+    front_img_url = f"{SITE_BASE_URL}/{front_thumb}" if front_thumb else ""
+
+    title_line = f"{vol_issue}: {headline}"
+    bullets = build_substack_bullets(meta, highlights)
+    bullets_html = "\n      ".join(f"<li>{esc(b)}</li>" for b in bullets)
+
+    img_block = ""
+    if front_img_url:
+        img_block = (
+            f'    <p style="margin:0 0 16px 0;">\n'
+            f'      <a href="{esc(web_url)}">\n'
+            f'        <img src="{esc(front_img_url)}" alt="Front-page etching for {esc(dateline)}" '
+            f'style="width:100%;max-width:640px;height:auto;border:1px solid #181715;display:block;">\n'
+            f'      </a>\n'
+            f'    </p>\n'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substack Draft | {esc(title_line)} ({esc(date_str)})</title>
+<style>
+  body {{
+    margin: 0;
+    padding: 0;
+    background: #F4EFE3;
+    color: #181715;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }}
+  .helper-bar {{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #181715;
+    color: #FAF6EC;
+    padding: 14px 20px;
+    border-bottom: 3px solid #8B261D;
+  }}
+  .helper-row {{
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }}
+  .helper-meta {{
+    font-size: 13px;
+    color: #E8E1CF;
+  }}
+  .helper-meta strong {{
+    color: #FFFFFF;
+  }}
+  .helper-actions {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }}
+  button.copy-btn {{
+    background: #8B261D;
+    color: #FAF6EC;
+    border: 1px solid #FAF6EC;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }}
+  button.copy-btn.secondary {{
+    background: #2F2C27;
+  }}
+  button.copy-btn:hover {{
+    opacity: 0.92;
+  }}
+  .draft-wrap {{
+    max-width: 680px;
+    margin: 24px auto 48px auto;
+    background: #FFFFFF;
+    border: 1px solid #C9C0B1;
+    border-radius: 4px;
+    padding: 28px 32px;
+  }}
+  .field-box {{
+    background: #FAF6EC;
+    border: 1px solid #C9C0B1;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }}
+  .field-box div {{
+    margin-bottom: 6px;
+  }}
+  .field-box div:last-child {{
+    margin-bottom: 0;
+  }}
+  #substack-body {{
+    font-family: Charter, Georgia, serif;
+    font-size: 17px;
+    color: #181715;
+  }}
+  #substack-body h3 {{
+    font-family: Baskerville, Georgia, serif;
+    font-size: 20px;
+    margin: 22px 0 10px 0;
+  }}
+  #substack-body ul {{
+    padding-left: 20px;
+    margin: 0 0 18px 0;
+  }}
+  #substack-body li {{
+    margin-bottom: 8px;
+  }}
+</style>
+</head>
+<body>
+  <div class="helper-bar">
+    <div class="helper-row">
+      <div class="helper-meta">
+        Section: <strong>The Cloud &amp; Architecture Chronicle</strong> &bull; {esc(dateline)}
+      </div>
+      <div class="helper-actions">
+        <button type="button" class="copy-btn secondary" id="copy-title-btn">Copy Title</button>
+        <button type="button" class="copy-btn secondary" id="copy-subtitle-btn">Copy Subtitle</button>
+        <button type="button" class="copy-btn" id="copy-body-btn">Copy Email Body for Substack</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="draft-wrap">
+    <div class="field-box">
+      <div><strong>Post Title:</strong> <span id="post-title">{esc(title_line)}</span></div>
+      <div><strong>Subtitle:</strong> <span id="post-subtitle">{esc(deck)}</span></div>
+      <div><strong>Publish Section URL:</strong> <a href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer">{esc(SUBSTACK_URL)}</a></div>
+    </div>
+
+    <article id="substack-body">
+{img_block}      <p style="margin:0 0 14px 0;">{esc(deck)}</p>
+      <p style="margin:0 0 18px 0;">This weekday 4-page newsprint broadsheet brings together 14 live Google Cloud, Google AI, Release Notes, Kubernetes, CNCF, Medium, and architecture feeds in one printable, clickable issue.</p>
+      <p style="margin:0 0 10px 0;">
+        <strong><a href="{esc(web_url)}" style="color:#8B261D;">Read Today's 4-Page Web Edition &rarr;</a></strong>
+      </p>
+      <p style="margin:0 0 20px 0;">
+        <strong><a href="{esc(pdf_url)}" style="color:#1F4B6E;">Download 4-Page Printable PDF ({meta["pdf_size_kb"]} KB) &rarr;</a></strong>
+      </p>
+      <h3>Inside Today's 4 Pages</h3>
+      <ul>
+      {bullets_html}
+      </ul>
+      <hr style="border:none;border-top:1px solid #D8D0C0;margin:20px 0;">
+      <p style="font-size:15px;color:#46413B;margin:0;">
+        Browse all back issues on the <a href="{esc(SITE_BASE_URL)}/" style="color:#1F4B6E;">Chronicle Newsstand</a> or
+        <a href="{esc(FEEDBACK_URL)}" style="color:#1F4B6E;">share topic suggestions and feedback</a>.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    (function () {{
+      function flashLabel(btn, doneText) {{
+        var orig = btn.textContent;
+        btn.textContent = doneText;
+        window.setTimeout(function () {{
+          btn.textContent = orig;
+        }}, 1800);
+      }}
+
+      function copyPlain(text, btn) {{
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(text).then(function () {{
+            flashLabel(btn, "Copied");
+          }});
+          return;
+        }}
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        flashLabel(btn, "Copied");
+      }}
+
+      document.getElementById("copy-title-btn").addEventListener("click", function () {{
+        copyPlain(document.getElementById("post-title").textContent, this);
+      }});
+
+      document.getElementById("copy-subtitle-btn").addEventListener("click", function () {{
+        copyPlain(document.getElementById("post-subtitle").textContent, this);
+      }});
+
+      document.getElementById("copy-body-btn").addEventListener("click", function () {{
+        var btn = this;
+        var bodyEl = document.getElementById("substack-body");
+        if (navigator.clipboard && window.ClipboardItem) {{
+          var htmlBlob = new Blob([bodyEl.outerHTML], {{ type: "text/html" }});
+          var textBlob = new Blob([bodyEl.innerText], {{ type: "text/plain" }});
+          navigator.clipboard.write([
+            new ClipboardItem({{ "text/html": htmlBlob, "text/plain": textBlob }})
+          ]).then(function () {{
+            flashLabel(btn, "Email Body Copied");
+          }}).catch(function () {{
+            selectAndCopy(bodyEl, btn);
+          }});
+        }} else {{
+          selectAndCopy(bodyEl, btn);
+        }}
+      }});
+
+      function selectAndCopy(el, btn) {{
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+        flashLabel(btn, "Email Body Copied");
+      }}
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
+def write_substack_drafts(meta: dict) -> tuple[str, str]:
+    date_str = meta["date"]
+    data_dir = os.path.join(BASE_DIR, "data")
+    os.makedirs(data_dir, exist_ok=True)
+    highlights = extract_social_highlights(date_str)
+
+    md_path = os.path.join(data_dir, f"substack-{date_str}.md")
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write(render_substack_markdown(meta, highlights))
+
+    html_path = os.path.join(data_dir, f"substack-{date_str}.html")
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(render_substack_html(meta, highlights))
+
+    print(f"Substack draft (Markdown): {md_path}")
+    print(f"Substack draft (1-click copy HTML): {html_path}")
+    return md_path, html_path
+
+
+def inject_subscribe_toolbar_btn(edition_date: str) -> bool:
+    ed_html_path = os.path.join(DOCS_DIR, "editions", edition_date, "index.html")
+    if not os.path.isfile(ed_html_path):
+        return False
+    with open(ed_html_path, encoding="utf-8") as f:
+        content = f.read()
+    if SUBSTACK_URL in content:
+        return False
+
+    feedback_btn = f'<a class="web-btn" href="{esc(FEEDBACK_URL)}" target="_blank" rel="noopener noreferrer">Send Feedback</a>'
+    subscribe_btn = f'<a class="web-btn" href="{esc(SUBSTACK_URL)}" target="_blank" rel="noopener noreferrer">Subscribe by Email</a>'
+    if feedback_btn not in content:
+        return False
+
+    updated = content.replace(feedback_btn, f"{subscribe_btn}\n    {feedback_btn}", 1)
+    with open(ed_html_path, "w", encoding="utf-8") as f:
+        f.write(updated)
+    return True
+
+
+def write_newsstand_files(editions: list[dict]) -> None:
+    if not editions:
+        raise ValueError("No editions found in docs/editions.json")
+
+    with open(os.path.join(DOCS_DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_newsstand_index(editions))
+
+    latest_dir = os.path.join(DOCS_DIR, "latest")
+    os.makedirs(latest_dir, exist_ok=True)
+    with open(os.path.join(latest_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_latest_redirect(editions[0]))
+
+    with open(os.path.join(DOCS_DIR, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(render_rss_feed(editions))
+
+    nojekyll_path = os.path.join(DOCS_DIR, ".nojekyll")
+    if not os.path.exists(nojekyll_path):
+        with open(nojekyll_path, "w", encoding="utf-8") as f:
+            f.write("")
+
+
+def refresh_site_and_drafts() -> dict | None:
+    index_json_path = os.path.join(DOCS_DIR, "editions.json")
+    if not os.path.isfile(index_json_path):
+        raise FileNotFoundError(f"Missing {index_json_path}")
+
+    with open(index_json_path, encoding="utf-8") as f:
+        editions: list[dict] = json.load(f)
+
+    editions.sort(key=lambda e: e["date"], reverse=True)
+    write_newsstand_files(editions)
+
+    patched_count = 0
+    for ed in editions:
+        if inject_subscribe_toolbar_btn(ed["date"]):
+            patched_count += 1
+        write_substack_drafts(ed)
+
+    print(f"Refreshed newsstand ({len(editions)} editions), patched {patched_count} edition toolbars.")
+    return editions[0] if editions else None
 
 
 def publish_edition(edition_date: str, html_arg: str | None) -> dict:
@@ -973,22 +1376,8 @@ def publish_edition(edition_date: str, html_arg: str | None) -> dict:
         json.dump(editions, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    # Write newsstand index.html, latest/index.html, feed.xml, .nojekyll
-    with open(os.path.join(DOCS_DIR, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_newsstand_index(editions))
-
-    latest_dir = os.path.join(DOCS_DIR, "latest")
-    os.makedirs(latest_dir, exist_ok=True)
-    with open(os.path.join(latest_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_latest_redirect(editions[0]))
-
-    with open(os.path.join(DOCS_DIR, "feed.xml"), "w", encoding="utf-8") as f:
-        f.write(render_rss_feed(editions))
-
-    nojekyll_path = os.path.join(DOCS_DIR, ".nojekyll")
-    if not os.path.exists(nojekyll_path):
-        with open(nojekyll_path, "w", encoding="utf-8") as f:
-            f.write("")
+    write_newsstand_files(editions)
+    write_substack_drafts(meta)
 
     print(f"Published {edition_date} ({meta['volume_issue']}): {out_html_path}")
     print(f"Compact PDF: {out_pdf_path} ({pdf_size_kb} KB)")
@@ -996,7 +1385,7 @@ def publish_edition(edition_date: str, html_arg: str | None) -> dict:
     return meta
 
 
-def git_commit_and_push(meta: dict) -> None:
+def git_commit_and_push(meta: dict | None, commit_msg: str | None = None) -> None:
     subprocess.run(
         [GIT_BIN, "-C", BASE_DIR, "add", "docs", "scripts/publish_edition.py", "README.md", ".gitignore"],
         check=True,
@@ -1008,18 +1397,54 @@ def git_commit_and_push(meta: dict) -> None:
         print("No new GitHub Pages changes to commit.")
         return
 
-    msg = f"Publish {meta['volume_issue']} ({meta['date']}): {meta['lead_headline']}"
+    if commit_msg:
+        msg = commit_msg
+    elif meta:
+        msg = f"Publish {meta['volume_issue']} ({meta['date']}): {meta['lead_headline']}"
+    else:
+        msg = "Update Chronicle GitHub Pages newsstand"
+
     subprocess.run([GIT_BIN, "-C", BASE_DIR, "commit", "-m", msg], check=True)
     subprocess.run([GIT_BIN, "-C", BASE_DIR, "push", "origin", "main"], check=True)
-    print(f"Pushed to GitHub Pages: {SITE_BASE_URL}/{meta['html_path']}")
+    target_path = meta["html_path"] if meta else ""
+    print(f"Pushed to GitHub Pages: {SITE_BASE_URL}/{target_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publish a Chronicle edition to GitHub Pages (/docs).")
-    parser.add_argument("--date", required=True, help="Edition date in YYYY-MM-DD format")
+    parser.add_argument("--date", default=None, help="Edition date in YYYY-MM-DD format")
     parser.add_argument("--html", default=None, help="Optional explicit source HTML filename")
     parser.add_argument("--push", action="store_true", help="Commit and push /docs to origin main")
+    parser.add_argument(
+        "--substack-only",
+        action="store_true",
+        help="Generate only data/substack-YYYY-MM-DD.{md,html} from docs/editions.json",
+    )
+    parser.add_argument(
+        "--refresh-site",
+        action="store_true",
+        help="Regenerate newsstand index, inject Subscribe links on existing editions, and build all Substack drafts",
+    )
     args = parser.parse_args()
+
+    if args.refresh_site:
+        latest = refresh_site_and_drafts()
+        if args.push:
+            git_commit_and_push(latest, commit_msg="Add Substack email subscribe links and draft generator")
+        return
+
+    if not args.date:
+        parser.error("--date YYYY-MM-DD is required unless --refresh-site is passed")
+
+    if args.substack_only:
+        index_json_path = os.path.join(DOCS_DIR, "editions.json")
+        with open(index_json_path, encoding="utf-8") as f:
+            editions = json.load(f)
+        match = next((e for e in editions if e.get("date") == args.date), None)
+        if not match:
+            raise FileNotFoundError(f"Edition {args.date} not found in {index_json_path}")
+        write_substack_drafts(match)
+        return
 
     meta = publish_edition(args.date, args.html)
     if args.push:

@@ -5,6 +5,7 @@ A 4-page classic warm newsprint digital broadsheet covering Google Cloud, Google
 ## Read Online
 
 - **Newsstand & Back Issues:** https://rominirani.github.io/cloud-architecture-chronicle/
+- **Subscribe by Email (Substack):** https://gcptechnuggets.substack.com/s/the-cloud-and-architecture-chronicle
 - **Latest Edition (Always Current):** https://rominirani.github.io/cloud-architecture-chronicle/latest/
 - **RSS Feed:** https://rominirani.github.io/cloud-architecture-chronicle/feed.xml
 - **Reader Feedback:** https://forms.gle/AYmdmG2pJhnoFja46
@@ -22,4 +23,8 @@ A 4-page classic warm newsprint digital broadsheet covering Google Cloud, Google
 python3 scripts/publish_edition.py --date YYYY-MM-DD --push
 ```
 
-This compresses the two pen-and-ink illustrations for fast web loading, builds the browser-ready edition page and compact 4-page PDF under `docs/editions/YYYY-MM-DD/`, updates `docs/index.html`, `docs/latest/index.html`, and `docs/feed.xml`, and pushes to GitHub Pages.
+This compresses the two pen-and-ink illustrations for fast web loading, builds the browser-ready edition page and compact 4-page PDF under `docs/editions/YYYY-MM-DD/`, updates `docs/index.html`, `docs/latest/index.html`, and `docs/feed.xml`, generates ready-to-paste Substack email drafts (`data/substack-YYYY-MM-DD.md` and `data/substack-YYYY-MM-DD.html`), and pushes to GitHub Pages.
+
+Other useful options:
+- `python3 scripts/publish_edition.py --date YYYY-MM-DD --substack-only` generates only the Substack drafts from `docs/editions.json`.
+- `python3 scripts/publish_edition.py --refresh-site --push` refreshes the newsstand index, edition toolbars, and all Substack drafts across existing issues.
