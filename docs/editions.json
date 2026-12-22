@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-22",
+    "volume_issue": "Vol. I, No. 6",
+    "dateline": "Tuesday, December 22, 2026",
+    "lead_headline": "GKE Scales to 5,000 Nodes and 1 Million Agent Sandboxes in December",
+    "lead_deck": "Google Cloud's December AI infrastructure roundup pairs self-service 5,000-node GKE scaling and million-sandbox Agent Substrate bursts with Agent Gateway governance, Ray debugging tools, and 1.6x faster desktop Gemma 4 inference.",
+    "teasers": [
+      "Page 2 • Release Desk: Model Garden Claude 5.6, AlloyDB AI, Firebase 2nd Gen Auth & A2UI, Model Armor & Cortex Obituaries, Cartoon & A2A.",
+      "Page 3 • Architecture: Seroter #932, Around the Ecosystem (kuberc Stable, SpannerCG Test, Agent Substrate, Fowler), Watch Tonight, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Trivia, 5-Minute Learning Desk (DEV), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "DEV",
+    "learning_topic": "Zero-Downtime OS & Runtime Patching on Cloud Run",
+    "front_thumb": "editions/2026-12-22/assets/frontpage-2026-12-22.jpg",
+    "html_path": "editions/2026-12-22/",
+    "pdf_path": "editions/2026-12-22/cloud-architecture-chronicle-2026-12-22.pdf",
+    "pdf_size_kb": 1203
+  },
+  {
     "date": "2026-12-21",
     "volume_issue": "Vol. I, No. 5",
     "dateline": "Monday, December 21, 2026",

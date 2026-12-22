@@ -5,7 +5,14 @@
     <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
     <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:36:03 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:35:55 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 6: GKE Scales to 5,000 Nodes and 1 Million Agent Sandboxes in December (2026-12-22)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-22/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-22/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Google Cloud&#x27;s December AI infrastructure roundup pairs self-service 5,000-node GKE scaling and million-sandbox Agent Substrate bursts with Agent Gateway governance, Ray debugging tools, and 1.6x faster desktop Gemma 4 inference. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-22/cloud-architecture-chronicle-2026-12-22.pdf.</description>
+    </item>
     <item>
       <title>Vol. I, No. 5: Cut AI Coding Agent Token Costs in Half With Spanner Code Graphs (2026-12-21)</title>
       <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-21/</link>
