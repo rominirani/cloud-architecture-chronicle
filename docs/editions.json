@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-25",
+    "volume_issue": "Vol. I, No. 8",
+    "dateline": "Friday, December 25, 2026",
+    "lead_headline": "High-Side DevX: Google Antigravity and Gemini Inside Air-Gapped Enclaves",
+    "lead_deck": "With security exploits driving 32% of analyzed intrusions and mean time to exploit at negative seven days, Google pairs air-gapped GDC with Gemini on GDC and upcoming Antigravity on GDC.",
+    "teasers": [
+      "Page 2 • Release Desk: Apigee PQC TLS 1.3, AlloyDB optimized ai.if() GA, Gemini Helium for cyber, Cluster Toolkit gprov, Data Fusion RBAC obituary, and GKE CVE-2026-145930.",
+      "Page 3 • Architecture: Seroter #935, Around the Ecosystem (K8s v1.38 per-Pod PID limits, OpenEverest v2, Kyverno OpenShell, kubeadm certs), Antigravity video, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 11-word Crossword, Trivia, 5-Minute Learning Desk (SECURITY), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SECURITY",
+    "learning_topic": "Contain Linux Kernel Escapes With GKE Sandbox (gVisor)",
+    "front_thumb": "editions/2026-12-25/assets/frontpage-2026-12-25.jpg",
+    "html_path": "editions/2026-12-25/",
+    "pdf_path": "editions/2026-12-25/cloud-architecture-chronicle-2026-12-25.pdf",
+    "pdf_size_kb": 1377
+  },
+  {
     "date": "2026-12-23",
     "volume_issue": "Vol. I, No. 7",
     "dateline": "Wednesday, December 23, 2026",
