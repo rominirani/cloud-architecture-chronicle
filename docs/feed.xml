@@ -5,7 +5,14 @@
     <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
     <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:35:02 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:43:55 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 9: How Google Built a Data Center Supply Chain AI Platform With ADK and MCP (2026-12-28)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-28/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-28/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Tracking chillers, generators, and transformers across 100+ ERP, planning, and contract systems with Gemini 4 Hydrogen, a concept-first semantic router, and Remote MCP. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-28/cloud-architecture-chronicle-2026-12-28.pdf.</description>
+    </item>
     <item>
       <title>Vol. I, No. 8: High-Side DevX: Google Antigravity and Gemini Inside Air-Gapped Enclaves (2026-12-25)</title>
       <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-25/</link>

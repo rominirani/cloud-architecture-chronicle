@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-28",
+    "volume_issue": "Vol. I, No. 9",
+    "dateline": "Monday, December 28, 2026",
+    "lead_headline": "How Google Built a Data Center Supply Chain AI Platform With ADK and MCP",
+    "lead_deck": "Tracking chillers, generators, and transformers across 100+ ERP, planning, and contract systems with Gemini 4 Hydrogen, a concept-first semantic router, and Remote MCP.",
+    "teasers": [
+      "Page 2 • Release Desk: Gemini x-goog-request-id GA, Claude Sonnet 5.6, GKE 2026-R55, ABAP SDK v1.16, Spark Node.js 26 obituary, and Apigee CVE-2026-150246.",
+      "Page 3 • Architecture: Seroter #934, Around the Ecosystem (OTel context, SPIRE P-384, K8s kuberc, Pub/Sub orderingKey), Antigravity modes video, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 11-word Crossword, Trivia, 5-Minute Learning Desk (SRE), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SRE",
+    "learning_topic": "Break Pub/Sub orderingKey Stalls With Dead-Letter Topics & Backoff",
+    "front_thumb": "editions/2026-12-28/assets/frontpage-2026-12-28.jpg",
+    "html_path": "editions/2026-12-28/",
+    "pdf_path": "editions/2026-12-28/cloud-architecture-chronicle-2026-12-28.pdf",
+    "pdf_size_kb": 1443
+  },
+  {
     "date": "2026-12-25",
     "volume_issue": "Vol. I, No. 8",
     "dateline": "Friday, December 25, 2026",
