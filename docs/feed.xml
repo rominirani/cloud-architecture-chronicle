@@ -5,7 +5,14 @@
     <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
     <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 13:43:55 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:15:40 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 10: Policy as Code for Multi-Tenant AI Inference With Kyverno and the Gateway API (2026-12-29)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-29/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-29/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:30:00 +0000</pubDate>
+      <description>Why namespace RBAC cannot tell an L4 GPU from an H100 model pool, and how Kyverno CEL admission rules close cross-namespace sharing and GPU tier leaks. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-29/cloud-architecture-chronicle-2026-12-29.pdf.</description>
+    </item>
     <item>
       <title>Vol. I, No. 9: How Google Built a Data Center Supply Chain AI Platform With ADK and MCP (2026-12-28)</title>
       <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-28/</link>
