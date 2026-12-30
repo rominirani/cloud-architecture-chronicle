@@ -5,7 +5,14 @@
     <link>https://rominirani.github.io/cloud-architecture-chronicle/</link>
     <description>A 4-page classic newsprint broadsheet covering Google Cloud, Google AI, Release Notes, Architecture Musings, and community builder stories. Curated by Romin Irani.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 10:15:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:35:01 +0000</lastBuildDate>
+    <item>
+      <title>Vol. I, No. 11: Kubernetes v1.38 Lifts API Server Write Throughput 2.7x by Cutting Allocations (2026-12-30)</title>
+      <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-30/</link>
+      <guid isPermaLink="true">https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:30:00 +0000</pubDate>
+      <description>When 5,000-node clusters slowed down, etcd was not the bottleneck. Trimming Go memory allocations on kube-apiserver raised Pod write ceilings from 1,800 to 4,800 QPS and tripled tested Pod footprints. Read in browser or download the 4-page PDF at https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-30/cloud-architecture-chronicle-2026-12-30.pdf.</description>
+    </item>
     <item>
       <title>Vol. I, No. 10: Policy as Code for Multi-Tenant AI Inference With Kyverno and the Gateway API (2026-12-29)</title>
       <link>https://rominirani.github.io/cloud-architecture-chronicle/editions/2026-12-29/</link>

@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-30",
+    "volume_issue": "Vol. I, No. 11",
+    "dateline": "Wednesday, December 30, 2026",
+    "lead_headline": "Kubernetes v1.38 Lifts API Server Write Throughput 2.7x by Cutting Allocations",
+    "lead_deck": "When 5,000-node clusters slowed down, etcd was not the bottleneck. Trimming Go memory allocations on kube-apiserver raised Pod write ceilings from 1,800 to 4,800 QPS and tripled tested Pod footprints.",
+    "teasers": [
+      "Page 2 • Release Desk: Firestore request tags, SAP BigQuery Connector SSL, x-goog-request-id, Disaggregated TPU serving, Tunix GRPO, Model Armor v1/v2 & Spark updates.",
+      "Page 3 • Architecture: Seroter #937, Around the Ecosystem (Go PQC, Cloudflare caps, Fowler, Workflows), Apache Iceberg video, 6 Medium guides & Editorial.",
+      "Page 4 • Back Page: 11-word Crossword, Edition #11 Trivia, 5-Minute Learning Desk (FinOps), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "FINOPS",
+    "learning_topic": "Cap BigQuery On-Demand Scan Bills With Dry Runs & Maximum Bytes Billed",
+    "front_thumb": "editions/2026-12-30/assets/frontpage-2026-12-30.jpg",
+    "html_path": "editions/2026-12-30/",
+    "pdf_path": "editions/2026-12-30/cloud-architecture-chronicle-2026-12-30.pdf",
+    "pdf_size_kb": 1567
+  },
+  {
     "date": "2026-12-29",
     "volume_issue": "Vol. I, No. 10",
     "dateline": "Tuesday, December 29, 2026",
