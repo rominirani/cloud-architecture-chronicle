@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-31",
+    "volume_issue": "Vol. I, No. 12",
+    "dateline": "Thursday, December 31, 2026",
+    "lead_headline": "Pull Once, Serve Every Replica: Faster vLLM Model Loading With MatrixHub",
+    "lead_deck": "Every new GPU node fetching 130+ GB model weights from the public internet stalls inference scale-outs. CNCF Sandbox project MatrixHub acts as an internal Hugging Face-compatible registry cache, letting vLLM replicas pull weights at local network speed via HF_ENDPOINT.",
+    "teasers": [
+      "Page 2 • Release Desk: Knowledge Catalog connectors, Apigee Hybrid CVEs, VPC-SC principalSet, Gemini Titanium, LiteRT, Firebase AI Logic & SecOps Labs EOL.",
+      "Page 3 • Architecture: Seroter #938, Around the Ecosystem (Go LLM review, Per-Pod PID caps, Self-Evolving AI, ADK RAG), No AI Slop video, 6 Medium posts & Editorial.",
+      "Page 4 • Back Page: 11-word Crossword, Edition #12 Trivia, 5-Minute Learning Desk (Security), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SECURITY",
+    "learning_topic": "Test VPC Service Controls Changes Safely With Dry-Run Perimeters",
+    "front_thumb": "editions/2026-12-31/assets/frontpage-2026-12-31.jpg",
+    "html_path": "editions/2026-12-31/",
+    "pdf_path": "editions/2026-12-31/cloud-architecture-chronicle-2026-12-31.pdf",
+    "pdf_size_kb": 1448
+  },
+  {
     "date": "2026-12-30",
     "volume_issue": "Vol. I, No. 11",
     "dateline": "Wednesday, December 30, 2026",
