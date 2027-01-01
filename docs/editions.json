@@ -1,5 +1,23 @@
 [
   {
+    "date": "2027-01-01",
+    "volume_issue": "Vol. I, No. 13",
+    "dateline": "Friday, January 1, 2027",
+    "lead_headline": "1M Sandboxes in Under 28 Seconds: Scaling Agent Substrate on GKE for RL",
+    "lead_deck": "Mapping one reinforcement-learning rollout to one Kubernetes Pod chokes the control plane during burst training. Google Cloud's Agent Substrate pairs standard GKE nodes with stateful agent actors and open-source env-rl to launch 1 million isolated sandboxes in 28 seconds across 55 TB of unique images.",
+    "teasers": [
+      "Page 2 • Release Desk: Apigee Hybrid CVEs & Valkey cutoff, AlloyDB AI GA, Firestore request tags, Ironwood TPU serving, Firebase 2nd gen triggers & PostgreSQL 19.",
+      "Page 3 • Architecture: Seroter #939, Around the Ecosystem (CNCF MCP memory, Kyverno Gateway, Martin Fowler, InfoQ), Apache Iceberg video, 6 Medium posts & Editorial.",
+      "Page 4 • Back Page: 12-word Crossword, Edition #13 Trivia, 5-Minute Learning Desk (SRE), Thought of the Day & Cloud Almanac, Classifieds."
+    ],
+    "learning_track": "SRE",
+    "learning_topic": "Test Cloud SQL High Availability Failovers Before a Real Outage",
+    "front_thumb": "editions/2027-01-01/assets/frontpage-2027-01-01.jpg",
+    "html_path": "editions/2027-01-01/",
+    "pdf_path": "editions/2027-01-01/cloud-architecture-chronicle-2027-01-01.pdf",
+    "pdf_size_kb": 1366
+  },
+  {
     "date": "2026-12-31",
     "volume_issue": "Vol. I, No. 12",
     "dateline": "Thursday, December 31, 2026",
